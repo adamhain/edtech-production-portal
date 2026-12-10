@@ -404,3 +404,10 @@ footer strong { color: var(--cardinal); }
 .howto-kbd { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
 .howto-callout { background: var(--surface); border-radius: var(--radius); padding: 16px 18px; font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
 @media (max-width: 900px) { .howto-grid { grid-template-columns: 1fr; } }
+
+/* Slack links + anchors on project-progress rows (2026-12-10, Active Projects canvas) */
+.pp-links { margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; }
+.pp-link { font-size: 12px; color: var(--accent); text-decoration: none; }
+.pp-link:hover { text-decoration: underline; }
+.pp-row, .pp-anchor { scroll-margin-top: 90px; }
+.pp-row:target { outline: 2px solid var(--accent-light); outline-offset: 4px; border-radius: 6px; }
