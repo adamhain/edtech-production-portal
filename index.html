@@ -67,7 +67,7 @@ Dec 11, 2026
   </div>
 </header>
 
-<section class="hero">
+<section class="hero hero-compact">
   <div class="hero-inner">
     <div>
       <h1>EdTech Production Team Operations Portal</h1>
@@ -78,11 +78,17 @@ Dec 11, 2026
 
 <div class="main">
 
+  <!-- Section index (sticky jump links with counts) + collapsible sections, 2026-12-11.
+       Behavior lives in portal_ui.py; sections are marked with data-section. -->
+<!-- BUILD:SECTION_INDEX -->
+<nav class="section-index" aria-label="On this page"></nav>
+<!-- /BUILD:SECTION_INDEX -->
+
   <!-- ROW 1: Consultation Pipeline + Studio Usage -->
   <div class="dashboard-grid" style="margin-bottom:20px;">
 
     <!-- Studio Consultation Requests (live from Podio, added 2026-08-06) -->
-    <div class="dash-card">
+    <div class="dash-card" data-section="pipeline" data-title="Consultation pipeline">
       <div class="dash-card-header">
         <div class="dash-card-title">
           Consultation Pipeline
@@ -90,86 +96,190 @@ Dec 11, 2026
           <span class="source-pill source-sheets">Master tracker</span>
         </div>
         <span class="dash-card-meta"><!-- BUILD:PODIO_PIPELINE_META -->
-23 active · Podio synced Dec 11, 2026 7:26 AM · 10 closed in the master tracker hidden
+23 active · Podio synced Dec 11, 2026 7:39 AM · 10 closed in the master tracker hidden
 <!-- /BUILD:PODIO_PIPELINE_META --></span>
       </div>
-      <div class="production-list">
+      <div class="production-list" data-cap="5">
 <!-- BUILD:PODIO_PIPELINE -->
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">EM Residency Promotion Video</div>
             <div class="prod-meta">SMS-2026-123 · Emergency Medicine · Talking head(s) video · Podio: Intake Meeting Requested</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Pre-production</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">Alia Crum Mind-Body Podcast</div>
             <div class="prod-meta">SMS-2026-118 · Psychology and by courtesy primary care and population health · Video podcast · Podio: Intake Meeting Requested</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Delivering</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">Assistant Professor of Medicine, UTL</div>
             <div class="prod-meta">Department of Medicine, Division of Endocrinology, School of Medicine · Voice-over (one person) · Not yet in the master tracker</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Intake Meeting Requested</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">Stanford Medical School Music Video</div>
             <div class="prod-meta">SMS-2026-097 · Medicine · Post Production · Podio: Intake Meeting Requested</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Pre-production</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">Quick Start on Demand (Lane Library)</div>
             <div class="prod-meta">SMS-2026-096 · Library/SOM · General filming services · Podio: Intake Meeting Requested</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Pre-production</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">Health Policy Forum: In Conversation (Podcast)</div>
             <div class="prod-meta">SMS-2026-094 · Department of Health Policy, School of Medicine · Talking head(s) video · Podio: In Progress</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">In post</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">Mysterioma Podcast</div>
             <div class="prod-meta">SMS-2026-093 · Stanford Neurology · Voice-over (more than one person) · Podio: Intake Meeting Requested</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Set up</span>
         </div>
-        <div class="production-item">
+        <div class="production-item" data-row>
           <div class="prod-info">
             <div class="prod-title">&quot;That Hurts!&quot; Patient-Centered Procedural Videos</div>
             <div class="prod-meta">SMS-2026-091 · Department of Medicine · Interview · Podio: Greenlit</div>
           </div>
           <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Set up</span>
         </div>
-        <p style="color:var(--ink-soft); font-size:11px; text-align:center; margin-top:4px;">+ 15 more active request(s) not shown</p>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">OB/GYN Preclinical AI Case Simulation Podcast (Mini-Grant)</div>
+            <div class="prod-meta">SMS-2026-092 · Stanford School of Medicine · Audio podcast · Podio: Intake Meeting Requested</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Set up</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">AI Study-Materials Audit Video (Mini-Grant)</div>
+            <div class="prod-meta">SMS-2026-090 · Stanford University School of Medicine; Department of Medicine, Division of Computational Medicine (faculty sponsor: Jonathan H. Chen, MD, PhD) · Talking head(s) video · Podio: Intake Meeting Requested</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Prospective</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">Communication Skills Roleplay Series</div>
+            <div class="prod-meta">SMS-2026-078 · Medicine/Division of Primary Care and Population Health · Interview · Podio: Intake Meeting Requested</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Pre-production</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">ACES for Inpatient Care Roleplay Demonstration Videos</div>
+            <div class="prod-meta">SMS-2026-071 · Medicine &amp; SHC Patient Experience · Roleplay video shoot · Podio: Intake Meeting Requested</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Set up</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">Ultrasoundable Thyroid Build</div>
+            <div class="prod-meta">SMS-2026-077 · CISL/SOM · Post Production · Podio: New</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">In post</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">OMDA OCHE Video</div>
+            <div class="prod-meta">SMS-2026-054 · Office of MD Admissions · Talking head(s) video · Podio: Intake Meeting Requested</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Active</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">Psychosis Podcast</div>
+            <div class="prod-meta">SMS-2026-050 · Psychiatry · Voice-over (one person) · Podio: In Progress</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Delivering</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">Mental Health Stigma Video Series</div>
+            <div class="prod-meta">SMS-2026-028 · Emergency Medicine · Interview · Podio: Greenlit</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Prospective</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">EM Podcast</div>
+            <div class="prod-meta">SMS-2026-007 · Emergency Medicine · Podio: In Progress</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Recording</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">Prenatal Preventative Nutrition</div>
+            <div class="prod-meta">SMS-2026-027 · SoM · Talking head(s) video · Podio: Greenlit</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Pre-production</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">IT Career Pathways Podcast</div>
+            <div class="prod-meta">SMS-2026-026 · EdTech · Video podcast · Podio: Greenlit</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">In post</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">ROVER Animation</div>
+            <div class="prod-meta">SMS-2026-019 · Talking head(s) video · Podio: On Hold</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">On Hold</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">CCT Course 2 Flipped-Classroom Video Series</div>
+            <div class="prod-meta">SMS-2026-052 · Psychiatry and Behavioral Sciences · Podio: On Hold</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Scripting</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">OMSW Overview</div>
+            <div class="prod-meta">SMS-2026-013 · Office of Medical Student Wellness · Talking head(s) video · Podio: On Hold</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">On Hold</span>
+        </div>
+        <div class="production-item" data-row>
+          <div class="prod-info">
+            <div class="prod-title">Microlearning Videos: Transitions to Clerkships</div>
+            <div class="prod-meta">SMS-2026-005 · School of Medicine · Talking head(s) video · Podio: Greenlit</div>
+          </div>
+          <span class="prod-status" style="background:var(--surface-2); color:var(--ink-mid);">Scheduled</span>
+        </div>
 <!-- /BUILD:PODIO_PIPELINE -->
       </div>
     </div>
 
     <!-- Studio Usage / Outlook Calendar -->
-    <div class="dash-card">
+    <div class="dash-card" data-section="usage" data-title="Studio usage">
       <div class="dash-card-header">
         <div class="dash-card-title">
           Studio Usage
           <span class="source-pill" style="background:var(--accent-light); color:var(--accent);">Outlook</span>
         </div>
         <span class="dash-card-meta"><!-- BUILD:CALENDAR_META -->
-Next 6 event(s) · synced Dec 11, 2026 7:26 AM
+Next 6 event(s) · synced Dec 11, 2026 7:39 AM
 <!-- /BUILD:CALENDAR_META --></span>
       </div>
       <div class="studio-cal">
 <!-- BUILD:CALENDAR -->
-        <div class="cal-item">
+        <div class="cal-item" data-row>
           <div class="cal-bar full"></div>
           <div class="cal-info">
             <div class="cal-date">Friday, Dec 11</div>
@@ -177,7 +287,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           </div>
           <div class="cal-time">11:00am – 12:00pm</div>
         </div>
-        <div class="cal-item">
+        <div class="cal-item" data-row>
           <div class="cal-bar full"></div>
           <div class="cal-info">
             <div class="cal-date">Friday, Dec 11</div>
@@ -185,7 +295,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           </div>
           <div class="cal-time">3:00pm – 3:30pm</div>
         </div>
-        <div class="cal-item">
+        <div class="cal-item" data-row>
           <div class="cal-bar full"></div>
           <div class="cal-info">
             <div class="cal-date">Tuesday, Dec 15</div>
@@ -193,7 +303,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           </div>
           <div class="cal-time">8:00am – 9:00am</div>
         </div>
-        <div class="cal-item">
+        <div class="cal-item" data-row>
           <div class="cal-bar full"></div>
           <div class="cal-info">
             <div class="cal-date">Tuesday, Dec 15</div>
@@ -201,7 +311,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           </div>
           <div class="cal-time">9:00am – 10:00am</div>
         </div>
-        <div class="cal-item">
+        <div class="cal-item" data-row>
           <div class="cal-bar full"></div>
           <div class="cal-info">
             <div class="cal-date">Tuesday, Dec 15</div>
@@ -209,7 +319,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           </div>
           <div class="cal-time">10:00am – 10:30am</div>
         </div>
-        <div class="cal-item">
+        <div class="cal-item" data-row>
           <div class="cal-bar full"></div>
           <div class="cal-info">
             <div class="cal-date">Tuesday, Dec 15</div>
@@ -225,8 +335,8 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
   <!-- Team Members card moved to Training & Roles page (2026-08-07) per
        Adam's request — see training.template.html. -->
 
-  <!-- Cross-Training Matrix (full width) -->
-  <div class="dash-card" style="margin-bottom:20px;">
+  <!-- Cross-Training Matrix (full width); collapsed by default since 2026-12-11 -->
+  <div class="dash-card" style="margin-bottom:20px;" data-section="matrix" data-title="Cross-training" data-collapsed="1">
     <div class="dash-card-header">
       <div class="dash-card-title">
         Cross-Training Matrix
@@ -242,19 +352,19 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
         </thead>
         <tbody>
 <!-- BUILD:MATRIX_ROWS -->
-            <tr><td>Director</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>First Engineer</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Remote QC</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Floor Manager</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Script Supervisor</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Client Relations</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Audio Engineer</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Lighting</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Ingest/Wrangler</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Production PA</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>First Camera</td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Second Camera</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
-            <tr><td>Asst. Director</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Director</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>First Engineer</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Remote QC</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Floor Manager</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Script Supervisor</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Client Relations</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Audio Engineer</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Lighting</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Ingest/Wrangler</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Production PA</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>First Camera</td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Second Camera</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Asst. Director</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
 <!-- /BUILD:MATRIX_ROWS -->
         </tbody>
       </table>
@@ -268,13 +378,8 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
        2026-08-14 — the "Recently Completed" card that used to sit beside it
        in a 2-up dashboard-grid was removed per Adam, so the grid wrapper
        went with it rather than leaving a half-width orphan. -->
-  <!-- Production-type filter (2026-12-11): applies to Project Status and the
-       Studio, EdTech & Internal Projects card below. -->
-<!-- BUILD:TYPE_FILTER -->
-<div class="type-filter" role="group" aria-label="Filter by production type"><span class="type-filter-label">Production type</span><button type="button" class="type-chip" data-ptype-filter="all" aria-pressed="true">All</button><button type="button" class="type-chip" data-ptype-filter="podcast" aria-pressed="false">Podcasts</button><button type="button" class="type-chip" data-ptype-filter="video" aria-pressed="false">Videos</button><button type="button" class="type-chip" data-ptype-filter="other" aria-pressed="false">Other</button></div>
-<!-- /BUILD:TYPE_FILTER -->
-
-  <div class="dash-card" style="margin-bottom:20px;">
+  <!-- Project Status carries its own filter bar (type, status, search) and a capped list. -->
+  <div class="dash-card" style="margin-bottom:20px;" id="sec-status" data-section="status" data-title="Project status">
     <div class="dash-card-header">
       <div class="dash-card-title">
         Project Status
@@ -286,7 +391,9 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
     </div>
     <div class="proj-summary">
 <!-- BUILD:PROJECT_SUMMARY -->
-        <div class="proj-row" data-ptype="other">
+<div class="filter-bar" data-bar="status" data-scope="#sec-status"><input type="search" class="filter-search" placeholder="Search projects or SMS IDs" aria-label="Search projects or SMS IDs"><div class="chip-group" data-key="ptype" role="group" aria-label="Filter by production type"><span class="type-filter-label">Production type</span><button type="button" class="type-chip" data-value="all" aria-pressed="true">All</button><button type="button" class="type-chip" data-value="podcast" aria-pressed="false">Podcasts</button><button type="button" class="type-chip" data-value="video" aria-pressed="false">Videos</button><button type="button" class="type-chip" data-value="other" aria-pressed="false">Other</button></div><div class="chip-group" data-key="status" role="group" aria-label="Filter by status"><span class="type-filter-label">Status</span><button type="button" class="type-chip" data-value="all" aria-pressed="true">All</button><button type="button" class="type-chip" data-value="active" aria-pressed="false">In progress</button><button type="button" class="type-chip" data-value="overdue" aria-pressed="false">Overdue</button><button type="button" class="type-chip" data-value="notstarted" aria-pressed="false">Not started</button><button type="button" class="type-chip" data-value="none" aria-pressed="false">No tracker</button><button type="button" class="type-chip" data-value="done" aria-pressed="false">Finished</button></div><button type="button" class="filter-clear" hidden>Clear filters</button><span class="filter-summary" aria-live="polite"></span></div>
+        <div class="proj-status-list" data-cap="12">
+        <div class="proj-row" data-row data-ptype="other" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Studio Sub-Projects<span class="proj-id">SMS-2026-102</span></span>
             <span class="proj-frac">60 / 95 done · 63%</span>
@@ -294,7 +401,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:63%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Post Podio cross-training videos · due Mar 20</span> <span class="pp-chip pp-chip-overdue">34 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Neo Narratives Ep2<span class="proj-id">SMS-2026-045</span></span>
             <span class="proj-frac">1 / 42 done · 2%</span>
@@ -302,7 +409,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:2%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Storyboard complete · due Nov 17</span> <span class="pp-chip pp-chip-overdue">17 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Neo Narratives Ep3<span class="proj-id">SMS-2026-046</span></span>
             <span class="proj-frac">20 / 42 done · 48%</span>
@@ -310,7 +417,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:48%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Storyboard complete · due Nov 17</span> <span class="pp-chip pp-chip-overdue">17 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Prime Time Bioethics: Keisha Ray, 2026-11-19<span class="proj-id">SMS-2026-112</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -318,7 +425,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Nov 19</span> <span class="pp-chip pp-chip-overdue">16 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Neo Narratives Ep1<span class="proj-id">SMS-2026-044</span></span>
             <span class="proj-frac">2 / 42 done · 5%</span>
@@ -326,7 +433,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:5%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Motion GFX/Titles Integrated and Approved · due Nov 17</span> <span class="pp-chip pp-chip-overdue">15 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Neo Narratives Ep4<span class="proj-id">SMS-2026-128</span></span>
             <span class="proj-frac">15 / 42 done · 36%</span>
@@ -334,7 +441,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Motion GFX/Titles Integrated and Approved · due Nov 17</span> <span class="pp-chip pp-chip-overdue">15 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Studio Promotional Video<span class="proj-id">SMS-2026-010</span></span>
             <span class="proj-frac">17 / 30 done · 57%</span>
@@ -342,7 +449,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:57%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Preliminary Motion GFX/Titles Integrated · due Nov 30</span> <span class="pp-chip pp-chip-overdue">11 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Elevate Production Workflow<span class="proj-id">SMS-2026-020</span></span>
             <span class="proj-frac">25 / 39 done · 64%</span>
@@ -350,7 +457,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:64%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Color Grading Complete and Approved · due Nov 17</span> <span class="pp-chip pp-chip-overdue">10 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Learning Lab Podcast S2 E1: Mohamed Sow<span class="proj-id">SMS-2026-104</span></span>
             <span class="proj-frac">11 / 28 done · 39%</span>
@@ -358,7 +465,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:39%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Backed Up in 2 Places · due Dec 2</span> <span class="pp-chip pp-chip-overdue">8 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Ultrasoundable Thyroid Build<span class="proj-id">SMS-2026-077</span></span>
             <span class="proj-frac">12 / 35 done · 34%</span>
@@ -366,7 +473,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:34%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 7</span> <span class="pp-chip pp-chip-overdue">4 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Path Cap Production<span class="proj-id">SMS-2026-009</span></span>
             <span class="proj-frac">13 / 33 done · 39%</span>
@@ -374,7 +481,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:39%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Script Drafted · due Nov 17</span> <span class="pp-chip pp-chip-overdue">3 overdue</span> <span class="proj-src-tag">Stalled</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Prime Time Bioethics: Matthew Wynia, 2026-12-15<span class="proj-id">SMS-2026-114</span></span>
             <span class="proj-frac">2 / 28 done · 7%</span>
@@ -382,7 +489,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:7%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Script Drafted · due Dec 3</span> <span class="pp-chip pp-chip-overdue">2 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">Clinical Mind Training Video<span class="proj-id">SMS-2026-095</span></span>
             <span class="proj-frac">25 / 28 done · 89%</span>
@@ -390,7 +497,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:89%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Backed Up in 2 Places · due Nov 20</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast: Brittany Cripe, 2026-12-09<span class="proj-id">SMS-2026-115</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -398,7 +505,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 9</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast: Don Mitchell, 2026-12-09<span class="proj-id">SMS-2026-125</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -406,7 +513,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 9</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast: Pauline Becker, 2026-12-09<span class="proj-id">SMS-2026-126</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -414,7 +521,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 9</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast: Reynaldo Santos, 2026-12-09<span class="proj-id">SMS-2026-116</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -422,7 +529,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 9</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast: Thomas Wong, 2026-12-09<span class="proj-id">SMS-2026-117</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -430,7 +537,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 9</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active overdue">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast: Walt Ashe, 2026-12-09<span class="proj-id">SMS-2026-127</span></span>
             <span class="proj-frac">10 / 28 done · 36%</span>
@@ -438,7 +545,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:36%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 9</span> <span class="pp-chip pp-chip-overdue">1 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active">
           <div class="proj-row-head">
             <span class="proj-name">EM Podcast EP 8<span class="proj-id">SMS-2026-106</span></span>
             <span class="proj-frac">23 / 28 done · 82%</span>
@@ -446,7 +553,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:82%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files Copied to Black Magic Cloud Server · due Dec 10</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active">
           <div class="proj-row-head">
             <span class="proj-name">Breastfeeding Headstart<span class="proj-id">SMS-2026-107</span></span>
             <span class="proj-frac">3 / 17 done · 18%</span>
@@ -454,7 +561,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:18%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Script Drafted · due Dec 28</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="active">
           <div class="proj-row-head">
             <span class="proj-name">Mysterioma Podcast<span class="proj-id">SMS-2026-093</span></span>
             <span class="proj-frac">2 / 28 done · 7%</span>
@@ -462,7 +569,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:7%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Completed Podcasts Posted to Social Platforms · due Aug 4</span> <span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="active">
           <div class="proj-row-head">
             <span class="proj-name">Communication Skills Roleplay Series<span class="proj-id">SMS-2026-078</span></span>
             <span class="proj-frac">1 / 35 done · 3%</span>
@@ -470,7 +577,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:3%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted overdue">
           <div class="proj-row-head">
             <span class="proj-name">UDN Video 1<span class="proj-id">SMS-2026-041</span></span>
             <span class="proj-frac">0 / 42 done · 0%</span>
@@ -478,7 +585,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Script Drafted · due Nov 17</span> <span class="pp-chip pp-chip-overdue">18 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted overdue">
           <div class="proj-row-head">
             <span class="proj-name">UDN Video 2<span class="proj-id">SMS-2026-042</span></span>
             <span class="proj-frac">0 / 42 done · 0%</span>
@@ -486,7 +593,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Motion GFX/Titles Integrated and Approved · due Nov 17</span> <span class="pp-chip pp-chip-overdue">15 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted overdue">
           <div class="proj-row-head">
             <span class="proj-name">UDN Video 3<span class="proj-id">SMS-2026-043</span></span>
             <span class="proj-frac">0 / 42 done · 0%</span>
@@ -494,7 +601,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Motion GFX/Titles Integrated and Approved · due Nov 17</span> <span class="pp-chip pp-chip-overdue">15 overdue</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Stanford Medical School Music Video<span class="proj-id">SMS-2026-097</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -502,7 +609,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files and Outputs Delivered to Client · due Mar 15</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">OB/GYN Preclinical AI Case Simulation Podcast (Mini-Grant)<span class="proj-id">SMS-2026-092</span></span>
             <span class="proj-frac">0 / 28 done · 0%</span>
@@ -510,7 +617,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Completed Podcasts Posted to Social Platforms · due Mar 24</span> <span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">EM Residency Promotion Video<span class="proj-id">SMS-2026-123</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -518,7 +625,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files and Outputs Delivered to Client · due Apr 30</span> <span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Nourish - Cultural Foods<span class="proj-id">SMS-2026-122</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -526,7 +633,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-next">Next: Raw Files and Outputs Delivered to Client · due Jul 31</span> <span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">&quot;That Hurts!&quot; Patient-Centered Procedural Videos<span class="proj-id">SMS-2026-091</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -534,7 +641,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">ACES for Inpatient Care Roleplay Demonstration Videos<span class="proj-id">SMS-2026-071</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -542,7 +649,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Alia Crum Mind-Body Podcast: 2026-12-01 session (cancelled, moved to 12/7)<span class="proj-id">SMS-2026-119</span></span>
             <span class="proj-frac">0 / 28 done · 0%</span>
@@ -550,7 +657,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">CCT Course 2 Flipped-Classroom Video Series<span class="proj-id">SMS-2026-052</span></span>
             <span class="proj-frac">0 / 441 done · 0%</span>
@@ -558,7 +665,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">HAILS Online<span class="proj-id">SMS-2026-039</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -566,7 +673,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-src-tag">Upcoming</span></div>
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">LEAP Course Redesign<span class="proj-id">SMS-2026-056</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -574,7 +681,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Learn AI<span class="proj-id">SMS-2026-124</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -582,7 +689,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Microlearning Videos: Transitions to Clerkships<span class="proj-id">SMS-2026-005</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -590,7 +697,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Nourish - Interviews<span class="proj-id">SMS-2026-089</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -598,7 +705,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">OMSW Overview<span class="proj-id">SMS-2026-013</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -606,7 +713,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-src-tag">On Hold</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">Pitt Bioethics Podcast Series<span class="proj-id">SMS-2026-053</span></span>
             <span class="proj-frac">0 / 28 done · 0%</span>
@@ -614,7 +721,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="notstarted">
           <div class="proj-row-head">
             <span class="proj-name">ROVER Animation<span class="proj-id">SMS-2026-019</span></span>
             <span class="proj-frac">0 / 35 done · 0%</span>
@@ -622,7 +729,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:0%"></div></div>
           <div class="proj-row-sub"><span class="proj-src-tag">On Hold</span></div>
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="none">
           <div class="proj-row-head">
             <span class="proj-name">AI for Residents in HealthStream<span class="proj-id">SMS-2026-100</span></span>
             <span class="proj-frac"></span>
@@ -630,7 +737,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           
           <div class="proj-row-sub"><span class="proj-src-tag">No tracker yet</span></div>
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="none">
           <div class="proj-row-head">
             <span class="proj-name">IT Career Pathways Podcast Session 1, 2026-12-09<span class="proj-id">SMS-2026-113</span></span>
             <span class="proj-frac"></span>
@@ -638,7 +745,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           
           <div class="proj-row-sub"><span class="proj-src-tag">No tracker yet</span></div>
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="none">
           <div class="proj-row-head">
             <span class="proj-name">Patient Education Initiative In Hepatology<span class="proj-id">SMS-2026-083</span></span>
             <span class="proj-frac"></span>
@@ -646,7 +753,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           
           <div class="proj-row-sub"><span class="proj-src-tag">No tracker yet</span></div>
         </div>
-        <div class="proj-row" data-ptype="other">
+        <div class="proj-row" data-row data-ptype="other" data-status="none">
           <div class="proj-row-head">
             <span class="proj-name">Quick Start on Demand (Lane Library)<span class="proj-id">SMS-2026-096</span></span>
             <span class="proj-frac"></span>
@@ -654,8 +761,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           
           <div class="proj-row-sub"><span class="proj-src-tag">No tracker yet</span></div>
         </div>
-        <details class="proj-done-fold"><summary>Show 12 finished projects (100%)</summary>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Alia Crum Mind-Body Podcast: Session 1, 2026-12-07 1:00 pm<span class="proj-id">SMS-2026-120</span></span>
             <span class="proj-frac">28 / 28 done · 100%</span>
@@ -663,7 +769,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Alia Crum Mind-Body Podcast: Session 2, 2026-12-07 4:30 pm<span class="proj-id">SMS-2026-121</span></span>
             <span class="proj-frac">28 / 28 done · 100%</span>
@@ -671,7 +777,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">EM Podcast EP 7<span class="proj-id">SMS-2026-103</span></span>
             <span class="proj-frac">27 / 27 done · 100%</span>
@@ -679,7 +785,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Health Policy Forum: In Conversation (Podcast)<span class="proj-id">SMS-2026-094</span></span>
             <span class="proj-frac">25 / 25 done · 100%</span>
@@ -687,7 +793,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">IDD Production Workflow<span class="proj-id">SMS-2026-023</span></span>
             <span class="proj-frac">39 / 39 done · 100%</span>
@@ -695,7 +801,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Innovation Lecture<span class="proj-id">SMS-2026-076</span></span>
             <span class="proj-frac">42 / 42 done · 100%</span>
@@ -703,7 +809,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Loaded Podcast<span class="proj-id">SMS-2026-051</span></span>
             <span class="proj-frac">14 / 14 done · 100%</span>
@@ -711,7 +817,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="video">
+        <div class="proj-row" data-row data-ptype="video" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">OMDA OCHE Video<span class="proj-id">SMS-2026-054</span></span>
             <span class="proj-frac">42 / 42 done · 100%</span>
@@ -719,7 +825,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Psychosis Podcast<span class="proj-id">SMS-2026-050</span></span>
             <span class="proj-frac">14 / 14 done · 100%</span>
@@ -727,7 +833,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Psychosis Podcast Session 3, 2026-11-13<span class="proj-id">SMS-2026-108</span></span>
             <span class="proj-frac">28 / 28 done · 100%</span>
@@ -735,7 +841,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Psychosis Podcast Session 4, 2026-11-20<span class="proj-id">SMS-2026-109</span></span>
             <span class="proj-frac">28 / 28 done · 100%</span>
@@ -743,7 +849,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        <div class="proj-row" data-ptype="podcast">
+        <div class="proj-row" data-row data-ptype="podcast" data-status="done">
           <div class="proj-row-head">
             <span class="proj-name">Zoe Podcast<span class="proj-id">SMS-2026-025</span></span>
             <span class="proj-frac">15 / 15 done · 100%</span>
@@ -751,7 +857,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill" style="width:100%"></div></div>
           
         </div>
-        </details>
+        </div>
         <a class="proj-more-link" href="project-progress.html">See full breakdown by status →</a><a class="proj-more-link" href="project-trackers.html" style="margin-left:16px;">How to use your project tracker →</a><a class="proj-more-link" href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0C58TBT4PM" target="_blank" rel="noopener" style="margin-left:16px;">Active Projects canvas in Slack ↗</a>
 <!-- /BUILD:PROJECT_SUMMARY -->
     </div>
@@ -765,7 +871,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
        tasks, all completed) excluded from this card as of 2026-08-14 per
        Adam — see build_subprojects_summary() docstring for why it was
        dropped rather than folded into another category. -->
-  <div class="dash-card" style="margin-bottom:20px;">
+  <div class="dash-card" style="margin-bottom:20px;" data-section="subprojects" data-title="Studio sub-projects" data-collapsed="1">
     <div class="dash-card-header">
       <div class="dash-card-title">
         Studio Sub-Projects
@@ -778,7 +884,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
     </div>
     <div class="proj-summary">
 <!-- BUILD:SUBPROJECTS_SUMMARY -->
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">General/PM</span>
             <span class="proj-frac">3 / 5 done · 60%</span>
@@ -786,7 +892,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:60%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">2 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Main Studio Installation</span>
             <span class="proj-frac">36 / 41 done · 88%</span>
@@ -794,7 +900,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:88%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">5 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Podcast Studio Installation</span>
             <span class="proj-frac">6 / 8 done · 75%</span>
@@ -802,7 +908,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:75%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">2 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">MISC Studio Installation</span>
             <span class="proj-frac">1 / 4 done · 25%</span>
@@ -810,7 +916,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:25%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">2 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Sidus Installation</span>
             <span class="proj-frac">1 / 5 done · 20%</span>
@@ -818,7 +924,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:20%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">4 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Networking</span>
             <span class="proj-frac">2 / 6 done · 33%</span>
@@ -826,7 +932,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:33%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">4 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Workflow Design</span>
             <span class="proj-frac">1 / 4 done · 25%</span>
@@ -834,7 +940,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:25%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">3 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Client Experience</span>
             <span class="proj-frac">4 / 9 done · 44%</span>
@@ -842,7 +948,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:44%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">5 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Studio Cross Training</span>
             <span class="proj-frac">2 / 5 done · 40%</span>
@@ -850,7 +956,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:40%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">3 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Inventory</span>
             <span class="proj-frac">2 / 3 done · 67%</span>
@@ -858,7 +964,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
           <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:67%"></div></div>
           <div class="proj-phase-row"><span class="proj-phase-pill">1 overdue</span></div>
         </div>
-        <div class="proj-row">
+        <div class="proj-row" data-row>
           <div class="proj-row-head">
             <span class="proj-name">Data Integration &amp; Evaluation</span>
             <span class="proj-frac">2 / 5 done · 40%</span>
@@ -876,7 +982,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
        create_project_registry.py). A framework for now: flat and
        manually edited, meant to eventually become part of a real
        database related to live Slack/Podio task data — see CLAUDE.md. -->
-  <div class="dash-card" style="margin-bottom:20px;">
+  <div class="dash-card" style="margin-bottom:20px;" data-section="registry" data-title="All open projects" data-collapsed="1">
     <div class="dash-card-header">
       <div class="dash-card-title">
         Studio, EdTech &amp; Internal Projects
@@ -891,131 +997,131 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
         <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-bottom:10px;">Studio Productions</div>
         <div>
 <!-- BUILD:REGISTRY_STUDIO -->
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Alia Crum Mind-Body Podcast<span class="proj-id">SMS-2026-118</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Alia Crum Mind-Body Podcast: Session 1, 2026-12-07 1:00 pm<span class="proj-id">SMS-2026-120</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Alia Crum Mind-Body Podcast: Session 2, 2026-12-07 4:30 pm<span class="proj-id">SMS-2026-121</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Communication Skills Roleplay Series<span class="proj-id">SMS-2026-078</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">EM Podcast<span class="proj-id">SMS-2026-007</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">EM Podcast EP 7<span class="proj-id">SMS-2026-103</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">EM Podcast EP 8<span class="proj-id">SMS-2026-106</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Health Policy Forum: In Conversation (Podcast)<span class="proj-id">SMS-2026-094</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast<span class="proj-id">SMS-2026-026</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast Session 1, 2026-12-09<span class="proj-id">SMS-2026-113</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast: Brittany Cripe, 2026-12-09<span class="proj-id">SMS-2026-115</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast: Don Mitchell, 2026-12-09<span class="proj-id">SMS-2026-125</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast: Pauline Becker, 2026-12-09<span class="proj-id">SMS-2026-126</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast: Reynaldo Santos, 2026-12-09<span class="proj-id">SMS-2026-116</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast: Thomas Wong, 2026-12-09<span class="proj-id">SMS-2026-117</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">IT Career Pathways Podcast: Walt Ashe, 2026-12-09<span class="proj-id">SMS-2026-127</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Learn AI<span class="proj-id">SMS-2026-124</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Microlearning Videos: Transitions to Clerkships<span class="proj-id">SMS-2026-005</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Nourish - Interviews<span class="proj-id">SMS-2026-089</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">OMDA OCHE Video<span class="proj-id">SMS-2026-054</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">OMSW Overview<span class="proj-id">SMS-2026-013</span></span>
           <span class="source-pill source-none" style="font-size:9px;">On Hold</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Patient Education Initiative In Hepatology<span class="proj-id">SMS-2026-083</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Pitt Bioethics Podcast Series<span class="proj-id">SMS-2026-053</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Prime Time Bioethics: Keisha Ray, 2026-11-19<span class="proj-id">SMS-2026-112</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Prime Time Bioethics: Matthew Wynia, 2026-12-15<span class="proj-id">SMS-2026-114</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Psychosis Podcast<span class="proj-id">SMS-2026-050</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Psychosis Podcast Session 3, 2026-11-13<span class="proj-id">SMS-2026-108</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Psychosis Podcast Session 4, 2026-11-20<span class="proj-id">SMS-2026-109</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Quick Start on Demand (Lane Library)<span class="proj-id">SMS-2026-096</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">ROVER Animation<span class="proj-id">SMS-2026-019</span></span>
           <span class="source-pill source-none" style="font-size:9px;">On Hold</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Stanford Medical School Music Video<span class="proj-id">SMS-2026-097</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Ultrasoundable Thyroid Build<span class="proj-id">SMS-2026-077</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
@@ -1026,59 +1132,59 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
         <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-bottom:10px;">Edtech Projects</div>
         <div>
 <!-- BUILD:REGISTRY_EDTECH -->
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">AI for Residents in HealthStream<span class="proj-id">SMS-2026-100</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">CCT Course 2 Flipped-Classroom Video Series<span class="proj-id">SMS-2026-052</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Elevate Production Workflow<span class="proj-id">SMS-2026-020</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">LEAP Course Redesign<span class="proj-id">SMS-2026-056</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Neo Narratives Ep1<span class="proj-id">SMS-2026-044</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Neo Narratives Ep2<span class="proj-id">SMS-2026-045</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Neo Narratives Ep3<span class="proj-id">SMS-2026-046</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Neo Narratives Ep4<span class="proj-id">SMS-2026-128</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Neo-Narratives Season 2<span class="proj-id">SMS-2026-047</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Path Cap Production<span class="proj-id">SMS-2026-009</span></span>
           <span class="source-pill source-none" style="font-size:9px;">Stalled</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">UDN Course<span class="proj-id">SMS-2026-040</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">UDN Video 1<span class="proj-id">SMS-2026-041</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">UDN Video 2<span class="proj-id">SMS-2026-042</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">UDN Video 3<span class="proj-id">SMS-2026-043</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
@@ -1089,23 +1195,23 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
         <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-bottom:10px;">Internal Projects</div>
         <div>
 <!-- BUILD:REGISTRY_INTERNAL -->
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Breastfeeding Headstart<span class="proj-id">SMS-2026-107</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Learning Lab Podcast S2 E1: Mohamed Sow<span class="proj-id">SMS-2026-104</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="podcast" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Learning Lab Podcast Season 2<span class="proj-id">SMS-2026-105</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="video" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Studio Promotional Video<span class="proj-id">SMS-2026-010</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
-        <div data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+        <div data-row data-ptype="other" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
           <span style="font-size:12px; color:var(--ink);">Studio Sub-Projects<span class="proj-id">SMS-2026-102</span></span>
           <span class="source-pill source-sheets" style="font-size:9px;">Active</span>
         </div>
@@ -1143,7 +1249,7 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
   </div>
 
   <!-- CONNECT YOUR DATA SECTION -->
-  <div class="dash-card" id="data-sources" style="margin-bottom:0;">
+  <div class="dash-card" id="data-sources" style="margin-bottom:0;" data-section="sources" data-title="Data sources" data-collapsed="1">
     <div class="dash-card-header">
       <div class="dash-card-title">Connect Live Data Sources</div>
       <span class="dash-card-meta">Shoot trackers: done · Podio: done · Outlook: done</span>
@@ -1173,33 +1279,192 @@ Next 6 event(s) · synced Dec 11, 2026 7:26 AM
   <strong>Stanford School of Medicine</strong> · Production Team Portal · Internal Use Only
 </footer>
 
-<!-- BUILD:TYPE_FILTER_SCRIPT -->
+<!-- BUILD:PAGE_UI_SCRIPT -->
 <script>
-// Production-type filter chips (2026-12-11). Hides rows whose data-ptype does not match,
-// then hides any [data-ptype-group] block left with no visible rows.
+// Portal in-page navigation (portal_ui.py, 2026-12-11): section index, collapsible
+// sections, filter chips + search, capped lists. Works without localStorage.
 (function () {
-  document.querySelectorAll('.type-filter').forEach(function (bar) {
-    var scope = bar.dataset.target ? document.querySelector(bar.dataset.target) : document;
-    if (!scope) return;
-    bar.addEventListener('click', function (ev) {
-      var btn = ev.target.closest('[data-ptype-filter]');
-      if (!btn) return;
-      var want = btn.dataset.ptypeFilter;
-      bar.querySelectorAll('[data-ptype-filter]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+  var PAGE = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+  function load(k) { try { return window.localStorage.getItem('portal:' + PAGE + ':' + k); } catch (e) { return null; } }
+  function save(k, v) { try { window.localStorage.setItem('portal:' + PAGE + ':' + k, v); } catch (e) {} }
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  // Header height feeds the sticky section index offset.
+  var header = document.querySelector('header');
+  function setHeaderH() { document.documentElement.style.setProperty('--header-h', (header ? header.offsetHeight : 0) + 'px'); }
+  setHeaderH(); window.addEventListener('resize', setHeaderH);
+
+  // ---- sections -------------------------------------------------------------
+  var sections = $$('[data-section]').map(function (el) {
+    var head = el.firstElementChild;
+    var body = document.createElement('div');
+    body.className = 'section-body';
+    while (head.nextSibling) body.appendChild(head.nextSibling);
+    el.appendChild(body);
+    el.classList.add('is-collapsible');
+    head.classList.add('section-head');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    var titleEl = head.querySelector('.dash-card-title') || head.firstElementChild || head;
+    var count = document.createElement('span');
+    count.className = 'section-count';
+    titleEl.appendChild(count);
+    var chev = document.createElement('span');
+    chev.className = 'section-chevron'; chev.setAttribute('aria-hidden', 'true');
+    head.appendChild(chev);
+    var stored = load('open:' + el.dataset.section);
+    var s = { el: el, head: head, body: body, count: count, id: el.dataset.section,
+              userOpen: stored === null ? el.dataset.collapsed !== '1' : stored === '1', forced: false };
+    function toggle(ev) {
+      if (ev.target.closest('a, button, input, summary')) return;
+      if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
+      if (ev.type === 'keydown') ev.preventDefault();
+      s.userOpen = !isOpen(s); s.forced = false; save('open:' + s.id, s.userOpen ? '1' : '0'); render();
+    }
+    head.addEventListener('click', toggle); head.addEventListener('keydown', toggle);
+    return s;
+  });
+  function isOpen(s) { return s.userOpen || s.forced; }
+
+  // ---- section index ----------------------------------------------------------
+  var index = document.querySelector('.section-index');
+  var indexLinks = {};
+  if (index) {
+    sections.forEach(function (s) {
+      if (!s.el.dataset.title) return;
+      if (!s.el.id) s.el.id = 'sec-' + s.id;
+      var a = document.createElement('a');
+      a.href = '#' + s.el.id; a.className = 'section-index-link';
+      a.innerHTML = '<span></span><span class="section-index-count"></span>';
+      a.firstChild.textContent = s.el.dataset.title;
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        s.userOpen = true; save('open:' + s.id, '1'); render();
+        scrollToEl(s.el);
       });
-      scope.querySelectorAll('[data-ptype]').forEach(function (el) {
-        el.classList.toggle('is-filtered-out', want !== 'all' && el.dataset.ptype !== want);
-      });
-      scope.querySelectorAll('[data-ptype-group]').forEach(function (g) {
-        var any = g.querySelector('[data-ptype]:not(.is-filtered-out)');
-        g.style.display = (want === 'all' || any) ? '' : 'none';
+      index.appendChild(a); indexLinks[s.id] = a;
+    });
+    if (!index.children.length) index.remove();
+  }
+  function scrollToEl(el, instant) {
+    var off = (header ? header.offsetHeight : 0) + (index && index.isConnected ? index.offsetHeight : 0) + 12;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+    if (instant) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, top); document.documentElement.style.scrollBehavior = ''; }
+    else window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  // ---- filters ----------------------------------------------------------------
+  var bars = $$('.filter-bar').map(function (bar) {
+    var b = { el: bar, id: bar.dataset.bar || 'main', state: {}, q: '',
+              scope: bar.dataset.scope ? document.querySelector(bar.dataset.scope) : document,
+              search: bar.querySelector('.filter-search'), clear: bar.querySelector('.filter-clear'),
+              summary: bar.querySelector('.filter-summary') };
+    $$('.chip-group', bar).forEach(function (g) {
+      var key = g.dataset.key, saved = load('chip:' + b.id + ':' + key);
+      if (saved && !g.querySelector('[data-value="' + saved + '"]')) saved = null;
+      b.state[key] = saved || 'all';
+      g.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-value]'); if (!btn) return;
+        b.state[key] = btn.dataset.value; save('chip:' + b.id + ':' + key, b.state[key]); render();
       });
     });
+    if (b.search) b.search.addEventListener('input', function () { b.q = b.search.value.trim().toLowerCase(); render(); });
+    if (b.clear) b.clear.addEventListener('click', function () {
+      Object.keys(b.state).forEach(function (k) { b.state[k] = 'all'; save('chip:' + b.id + ':' + k, 'all'); });
+      b.q = ''; if (b.search) b.search.value = ''; render();
+    });
+    return b;
   });
+  function barActive(b) { return b.q !== '' || Object.keys(b.state).some(function (k) { return b.state[k] !== 'all'; }); }
+  function rowMatches(row, b) {
+    for (var k in b.state) {
+      if (b.state[k] === 'all') continue;
+      var v = row.getAttribute('data-' + k);
+      if (v === null) continue;
+      if ((' ' + v + ' ').indexOf(' ' + b.state[k] + ' ') < 0) return false;
+    }
+    if (b.q && (row.getAttribute('data-search') || row.textContent).toLowerCase().indexOf(b.q) < 0) return false;
+    return true;
+  }
+
+  // ---- caps ---------------------------------------------------------------------
+  var caps = $$('[data-cap]').map(function (c) {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'cap-more';
+    c.appendChild(btn);
+    var cap = { el: c, n: parseInt(c.dataset.cap, 10) || 10, expanded: false, btn: btn };
+    btn.addEventListener('click', function () { cap.expanded = !cap.expanded; render(); });
+    return cap;
+  });
+
+  // ---- render -------------------------------------------------------------------
+  function render() {
+    var anyActive = false;
+    bars.forEach(function (b) {
+      var active = barActive(b); anyActive = anyActive || active;
+      $$('.chip-group', b.el).forEach(function (g) {
+        $$('[data-value]', g).forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.value === b.state[g.dataset.key] ? 'true' : 'false');
+        });
+      });
+      var shown = 0, total = 0;
+      $$('[data-row]', b.scope).forEach(function (row) {
+        var ok = rowMatches(row, b); total++; if (ok) shown++;
+        row.classList.toggle('is-filtered-out', !ok);
+      });
+      if (b.clear) b.clear.hidden = !active;
+      if (b.summary) b.summary.textContent = active ? (shown + ' of ' + total + ' shown') : '';
+      $$('[data-filter-group]', b.scope).forEach(function (g) {
+        g.classList.toggle('is-empty-group', active && !g.querySelector('[data-row]:not(.is-filtered-out)'));
+      });
+    });
+    caps.forEach(function (c) {
+      var rows = $$('[data-row]', c.el).filter(function (r) { return !r.classList.contains('is-filtered-out'); });
+      rows.forEach(function (r, i) { r.classList.toggle('is-capped', !c.expanded && i >= c.n); });
+      $$('[data-row].is-filtered-out', c.el).forEach(function (r) { r.classList.remove('is-capped'); });
+      var extra = rows.length - c.n;
+      c.btn.hidden = extra <= 0;
+      c.btn.textContent = c.expanded ? 'Show fewer' : 'Show ' + extra + ' more';
+    });
+    sections.forEach(function (s) {
+      var rows = $$('[data-row]', s.body);
+      var vis = rows.filter(function (r) { return !r.classList.contains('is-filtered-out'); }).length;
+      s.forced = anyActive && s.el.dataset.autoOpen === '1' && vis > 0;
+      var open = isOpen(s);
+      s.el.classList.toggle('is-collapsed', !open);
+      s.head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var txt = rows.length ? (anyActive && vis !== rows.length ? vis + ' of ' + rows.length : String(rows.length))
+                            : (s.el.dataset.count || '');
+      s.count.textContent = txt;
+      s.count.hidden = !txt;
+      var link = indexLinks[s.id];
+      if (link) {
+        link.lastChild.textContent = txt;
+        link.classList.toggle('is-empty', rows.length > 0 && vis === 0);
+      }
+    });
+  }
+
+  // ---- deep links (#SMS-YYYY-NNN from the Slack Active Projects canvas) ---------
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var row = el.closest('[data-row]') || el;
+    if (row.classList.contains('is-filtered-out')) {
+      bars.forEach(function (b) { Object.keys(b.state).forEach(function (k) { b.state[k] = 'all'; }); b.q = ''; if (b.search) b.search.value = ''; });
+    }
+    sections.forEach(function (s) { if (s.el.contains(el)) s.userOpen = true; });
+    caps.forEach(function (c) { if (c.el.contains(el)) c.expanded = true; });
+    render();
+    setTimeout(function () { scrollToEl(el, true); }, 30);
+  }
+  render();
+  reveal();
+  window.addEventListener('hashchange', reveal);
 })();
 </script>
-<!-- /BUILD:TYPE_FILTER_SCRIPT -->
+<!-- /BUILD:PAGE_UI_SCRIPT -->
 
 </body>
 </html>
