@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+// Lightweight draft-access gate — NOT real security (visible in page source
+// to anyone who looks), just a soft deterrent against casual link-sharing
+// while this is a public draft. Placed first in <head> so it blocks
+// rendering (via the synchronous prompt()) before any real content parses.
+(function () {
+  var PASSWORD = "EdtechPortal";
+  var KEY = "edtech-portal-auth";
+  if (sessionStorage.getItem(KEY) === "1") return;
+  var attempt = prompt("This is a private draft. Enter the password to continue:");
+  var tries = 0;
+  while (attempt !== PASSWORD && tries < 2) {
+    attempt = prompt("Incorrect — try again:");
+    tries++;
+  }
+  if (attempt === PASSWORD) {
+    sessionStorage.setItem(KEY, "1");
+  } else {
+    document.documentElement.innerHTML =
+      '<body style="font-family:sans-serif; padding:80px 20px; text-align:center; color:#8C1515;">' +
+      '<h1>Access Restricted</h1><p>This is a private draft site.</p></body>';
+    throw new Error("Access denied");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Dashboard — Production Team Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Studio Dashboard page only (mirrors the Dashboard tab of the Studio Production Dashboard Sheet) */
+.sd-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:12px; }
+.sd-tile { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; }
+.sd-tile-label { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); }
+.sd-tile-num { font-size:32px; line-height:1.2; color:var(--cardinal); }
+.sd-tile-sub { font-size:12px; color:var(--ink-mid); }
+.sd-tile-desc { font-size:11px; color:var(--ink-soft); margin-top:4px; }
+.sd-tiles-cat .sd-tile-num { color:var(--ink); }
+.sd-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.sd-table { width:100%; font-size:13px; }
+.sd-table th, .sd-table td { text-align:left; }
+.sd-table th.num, .sd-table td.num { text-align:right; }
+.sd-nowrap { white-space:nowrap; }
+.sd-id { font-size:11px; color:var(--ink-soft); }
+.sd-empty { color:var(--ink-soft); font-size:13px; }
+.sd-pill { display:inline-block; font-size:11px; font-weight:600; padding:1px 8px; border-radius:10px; }
+.sd-conf { background:var(--green-light); color:var(--green); }
+.sd-hold { background:var(--yellow-light); color:var(--yellow); }
+.sd-band { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--surface-2); border-left:3px solid var(--cardinal); padding:8px 12px; margin:18px 0 6px; font-size:12px; font-weight:700; letter-spacing:.05em; }
+.sd-band:first-child { margin-top:0; }
+.sd-band-note { font-weight:400; letter-spacing:0; color:var(--ink-soft); }
+.sd-projects td { vertical-align:top; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-bar"></div>
+      <div class="logo-text">
+        <span class="institution">Stanford School of Medicine</span>
+        <span class="dept">Production Team Portal</span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-tab">Dashboard</a>
+      <a href="project-progress.html" class="nav-tab">Project Progress</a>
+      <a href="studio-dashboard.html" class="nav-tab active">Studio Dashboard</a>
+      <a href="project-trackers.html" class="nav-tab">Project Trackers</a>
+      <a href="training.html" class="nav-tab">Training &amp; Roles</a>
+      <a href="ingest.html" class="nav-tab">Ingest</a>
+      <a href="backups.html" class="nav-tab">Backups</a>
+      <a href="production-roles.html" class="nav-tab">Production Lead Roles</a>
+      <a href="sidus-installation.html" class="nav-tab">Sidus Installation</a>
+      <a href="resources.html" class="nav-tab">Resources</a>
+      <!-- Forms tab hidden for now (2026-08-06) — forms.html still exists, just unlinked from nav -->
+    </nav>
+    <div class="header-right">
+      <span class="live-dot">Trackers + Podio + Outlook live</span>
+      <span class="badge">Nov 2026</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Studio Production Dashboard</p>
+      <h1>Studio <em>dashboard.</em></h1>
+      <p class="hero-desc">All active studio and EdTech production work in one view: what is active, who leads it, and what is on the studio calendar. Same content as the Dashboard tab of the Studio Production Dashboard Sheet, built from the Studio Master Production Tracker.</p>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <div class="dash-card" style="margin-bottom:20px;">
+    <div class="dash-card-header">
+      <div class="dash-card-title">At a Glance <span class="source-pill source-sheets">Master tracker</span></div>
+      <span class="dash-card-meta"><!-- BUILD:SD_META -->
+Master tracker data as of December 10, 2026 4:11 PM Pacific · page built Dec 10, 2026 5:34 PM · counts use Dec 10, 2026 as today
+<!-- /BUILD:SD_META --></span>
+    </div>
+<!-- BUILD:SD_TILES -->
+<div class="sd-tiles"><div class="sd-tile"><div class="sd-tile-label">Active projects</div><div class="sd-tile-num">32</div><div class="sd-tile-sub">11 studio productions, 5 EdTech projects</div></div><div class="sd-tile"><div class="sd-tile-label">Shoots, next 30 days</div><div class="sd-tile-num">7</div><div class="sd-tile-sub">5 confirmed, 2 on hold</div></div><div class="sd-tile"><div class="sd-tile-label">Shoot days this fiscal year</div><div class="sd-tile-num">22</div><div class="sd-tile-sub">Since September 1, 2026</div><div class="sd-tile-desc">Project shoot days on the studio calendar (two projects on one day count twice), FY27</div></div><div class="sd-tile"><div class="sd-tile-label">In post</div><div class="sd-tile-num">8</div><div class="sd-tile-sub">2 delivering, 0 in client review</div></div><div class="sd-tile"><div class="sd-tile-label">No lead assigned</div><div class="sd-tile-num">0</div><div class="sd-tile-sub">of 32 active projects</div></div><div class="sd-tile"><div class="sd-tile-label">Pipeline</div><div class="sd-tile-num">3</div><div class="sd-tile-sub">2 on the team Pipeline list</div></div></div>
+<div class="sd-tiles sd-tiles-cat"><div class="sd-tile"><div class="sd-tile-label">Podcasts</div><div class="sd-tile-num">8</div><div class="sd-tile-sub">4 in post</div><div class="sd-tile-desc">Recurring shows and podcast series</div></div><div class="sd-tile"><div class="sd-tile-label">Studio Productions</div><div class="sd-tile-num">11</div><div class="sd-tile-sub">1 in post</div><div class="sd-tile-desc">Studio client productions, managed by Adam Hain</div></div><div class="sd-tile"><div class="sd-tile-label">EdTech Projects</div><div class="sd-tile-num">5</div><div class="sd-tile-sub">2 in post</div><div class="sd-tile-desc">EdTech department projects, managed by Mike McAuliffe</div></div><div class="sd-tile"><div class="sd-tile-label">Mini-grants</div><div class="sd-tile-num">6</div><div class="sd-tile-sub">0 in post</div><div class="sd-tile-desc">Funded EdTech Innovations mini-grants</div></div><div class="sd-tile"><div class="sd-tile-label">Internal Studio Projects</div><div class="sd-tile-num">2</div><div class="sd-tile-sub">1 in post</div><div class="sd-tile-desc">The studio's own promotion, tools and R&amp;D</div></div></div>
+<!-- /BUILD:SD_TILES -->
+  </div>
+
+  <div class="dash-card" style="margin-bottom:20px;">
+    <div class="dash-card-header">
+      <div class="dash-card-title">Team Workload</div>
+      <span class="dash-card-meta">Active projects each lead owns, by category. A project with two leads counts once for each lead.</span>
+    </div>
+<!-- BUILD:SD_WORKLOAD -->
+<div class="sd-scroll"><table class="matrix-table sd-table"><thead><tr><th>Person</th><th class="num">Podcasts</th><th class="num">Studio Productions</th><th class="num">EdTech Projects</th><th class="num">Mini-grants</th><th class="num">Internal Studio Projects</th><th class="num">Total</th></tr></thead><tbody><tr><td><strong>Grace</strong></td><td class="num">5</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>11</strong></td></tr><tr><td><strong>Huy</strong></td><td class="num">2</td><td class="num">4</td><td class="num">1</td><td class="num">2</td><td class="num"></td><td class="num"><strong>9</strong></td></tr><tr><td><strong>Bindu</strong></td><td class="num"></td><td class="num">5</td><td class="num">1</td><td class="num">2</td><td class="num"></td><td class="num"><strong>8</strong></td></tr><tr><td><strong>Kat</strong></td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num"></td><td class="num">1</td><td class="num"><strong>8</strong></td></tr><tr><td><strong>Adam</strong></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num"><strong>1</strong></td></tr></tbody></table></div>
+<!-- /BUILD:SD_WORKLOAD -->
+  </div>
+
+  <div class="dash-card" style="margin-bottom:20px;">
+    <div class="dash-card-header">
+      <div class="dash-card-title">Upcoming Shoots, Next 45 Days</div>
+      <span class="dash-card-meta">Shoot and recording days from the studio calendar, one row per project per day. Holds are tentative bookings.</span>
+    </div>
+<!-- BUILD:SD_SHOOTS -->
+<div class="sd-scroll"><table class="matrix-table sd-table"><thead><tr><th>Shoot</th><th>Date</th><th>Start</th><th>Location</th><th>Lead</th><th>Booking</th><th>Project ID</th></tr></thead><tbody><tr><td><strong>EM Podcast [Podcast]</strong></td><td class="sd-nowrap">Thu, Dec 10</td><td class="sd-nowrap">8:00 AM</td><td>Alway M039</td><td>William</td><td><span class="sd-pill sd-conf">Confirmed</span></td><td class="sd-id sd-nowrap">SMS-2026-106</td></tr><tr><td><strong>Prime Time Bioethics [Podcast]</strong></td><td class="sd-nowrap">Tue, Dec 15</td><td class="sd-nowrap">9:00 AM</td><td>Alway M039</td><td>Kat</td><td><span class="sd-pill sd-conf">Confirmed</span></td><td class="sd-id sd-nowrap">SMS-2026-112</td></tr><tr><td><strong>Prime Time Bioethics [Podcast]</strong></td><td class="sd-nowrap">Thu, Dec 17</td><td class="sd-nowrap">9:30 AM</td><td>Stanford Medicine Studio; Podcast Studio (Alway M039)</td><td>Kat</td><td><span class="sd-pill sd-conf">Confirmed</span></td><td class="sd-id sd-nowrap">SMS-2026-112</td></tr><tr><td><strong>Prime Time Bioethics</strong></td><td class="sd-nowrap">Fri, Dec 18</td><td class="sd-nowrap">4:00 PM</td><td>Alway M039</td><td>Kat</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-112</td></tr><tr><td><strong>Prime Time Bioethics [Podcast]</strong></td><td class="sd-nowrap">Wed, Jan 6</td><td class="sd-nowrap">9:00 AM</td><td>Alway M039</td><td>Kat</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-112</td></tr><tr><td><strong>ClerkTok IM: Transitions to Clerkships [On Location]</strong></td><td class="sd-nowrap">Thu, Jan 7</td><td class="sd-nowrap">9:30 AM</td><td>Stanford Hospital, 300 Pasteur Dr, B3</td><td>Kat</td><td><span class="sd-pill sd-conf">Confirmed</span></td><td class="sd-id sd-nowrap">SMS-2026-005</td></tr><tr><td><strong>Breastfeeding Headstart</strong></td><td class="sd-nowrap">Thu, Jan 7</td><td class="sd-nowrap">6:00 PM</td><td>770 Welsh Road</td><td>Bindu</td><td><span class="sd-pill sd-conf">Confirmed</span></td><td class="sd-id sd-nowrap">SMS-2026-107</td></tr><tr><td><strong>Prime Time Bioethics [Podcast]</strong></td><td class="sd-nowrap">Wed, Jan 13</td><td class="sd-nowrap">9:00 AM</td><td>Alway M039</td><td>Kat</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-112</td></tr><tr><td><strong>Prime Time Bioethics [Podcast]</strong></td><td class="sd-nowrap">Thu, Jan 14</td><td class="sd-nowrap">9:00 AM</td><td>Alway M039</td><td>Kat</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-112</td></tr><tr><td><strong>AI GME Healthstream (Video)</strong></td><td class="sd-nowrap">Tue, Jan 19</td><td class="sd-nowrap">10:00 AM</td><td>Alway M039</td><td>Huy</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-100</td></tr><tr><td><strong>AI GME Healthstream (Video)</strong></td><td class="sd-nowrap">Wed, Jan 20</td><td class="sd-nowrap">10:00 AM</td><td>Alway M039</td><td>Huy</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-100</td></tr><tr><td><strong>HAILS Online [Video]</strong></td><td class="sd-nowrap">Thu, Jan 21</td><td class="sd-nowrap">9:00 AM</td><td>Alway M039</td><td>Grace</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-039</td></tr><tr><td><strong>HAILS Online [Video]</strong></td><td class="sd-nowrap">Fri, Jan 22</td><td class="sd-nowrap">9:00 AM</td><td>Alway M039</td><td>Grace</td><td><span class="sd-pill sd-hold">Hold</span></td><td class="sd-id sd-nowrap">SMS-2026-039</td></tr></tbody></table></div>
+<!-- /BUILD:SD_SHOOTS -->
+  </div>
+
+  <div class="dash-card" style="margin-bottom:20px;">
+    <div class="dash-card-header">
+      <div class="dash-card-title">Active Projects by Category</div>
+      <span class="dash-card-meta">Each project on the team's Active Projects list. Studio Productions (Adam Hain) and EdTech Projects (Mike McAuliffe) are separate ownership tracks.</span>
+    </div>
+<!-- BUILD:SD_CATEGORIES -->
+<div class="sd-band"><span>PODCASTS (8)</span><span class="sd-band-note">Recurring shows and podcast series</span></div><div class="sd-scroll"><table class="matrix-table sd-table sd-projects"><thead><tr><th>Project</th><th>Status</th><th>Timeline</th><th>What's next</th><th>Lead</th><th class="num">% Complete</th><th>Next Shoot</th><th>Last Activity</th><th>Slack</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Alia Crum Podcast</strong><div class="sd-id">SMS-2026-118</div></td><td>Delivering</td><td>Ongoing</td><td>Footage from Dec 7 sessions to client</td><td>Huy</td><td class="num">67%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CL7059E9H" target="_blank" rel="noopener">#prod-crum-podcast</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CPCH4LPPT" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>EM Podcast</strong><div class="sd-id">SMS-2026-007</div></td><td>Recording</td><td>Ongoing</td><td>EP 8 records today; program file only</td><td>Grace</td><td class="num">75%</td><td>Dec 10, 2026</td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0AJH3VG8G1" target="_blank" rel="noopener">Slack channel</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0AJ0R88B0V" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>Health Policy Forum</strong><div class="sd-id">SMS-2026-094</div></td><td>In post</td><td>Ongoing</td><td>Edit from Nov 17 recording</td><td>Grace</td><td class="num">100%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CJAUR9989" target="_blank" rel="noopener">#prod-health-policy-forum</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CK3AYPDK2" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>IT Career Pathways Podcast</strong><div class="sd-id">SMS-2026-026</div></td><td>In post</td><td>Ongoing</td><td>Six episodes recorded Dec 9</td><td>Grace</td><td class="num">36%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0B9ESD2AP3" target="_blank" rel="noopener">Slack channel</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CJ66K4PFH" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>Learning Lab S1</strong><div class="sd-id">SMS-2026-015</div></td><td>In post</td><td>Wrapping up</td><td>Final episode edit; shorts and marketing</td><td>Grace, Kat</td><td class="num">79%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0AH10P9MT5" target="_blank" rel="noopener">Slack channel</a></td><td></td></tr><tr><td><strong>Learning Lab S2</strong><div class="sd-id">SMS-2026-105</div></td><td>In post</td><td>Ongoing</td><td>Mo Sow episode recorded; next guest TBD</td><td>Grace, Kat</td><td class="num">39%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0AH10P9MT5" target="_blank" rel="noopener">Slack channel</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CJEFBNFC4" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>Prime Time Bioethics</strong><div class="sd-id">SMS-2026-053</div></td><td>Scheduled</td><td>Ongoing</td><td>Matthew Wynia records Dec 15</td><td>Kat</td><td class="num">0%</td><td>Dec 15, 2026</td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CBFL33QE5" target="_blank" rel="noopener">#prod-primetime-bioethics-podcast</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CJK3ZN2AJ" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>Psychosis Podcast</strong><div class="sd-id">SMS-2026-050</div></td><td>Delivering</td><td>Ongoing</td><td>Footage through Session 4; client edits</td><td>Huy</td><td class="num">100%</td><td></td><td>Sep 9, 2026</td><td><a href="https://stanford.enterprise.slack.com/archives/C0BT4D6NB7Y" target="_blank" rel="noopener">Slack channel</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0BU0Q19TUG" target="_blank" rel="noopener">Production Notes</a></td></tr></tbody></table></div>
+<div class="sd-band"><span>STUDIO PRODUCTIONS (11)</span><span class="sd-band-note">Managed by Adam Hain</span></div><div class="sd-scroll"><table class="matrix-table sd-table sd-projects"><thead><tr><th>Project</th><th>Status</th><th>Timeline</th><th>What's next</th><th>Lead</th><th class="num">% Complete</th><th>Next Shoot</th><th>Last Activity</th><th>Slack</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Breastfeeding Headstart</strong><div class="sd-id">SMS-2026-107</div></td><td>Scheduled</td><td>Shoot Jan 7</td><td>On-location shoot Jan 7</td><td>Bindu</td><td class="num">18%</td><td>Jan 7, 2027</td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CKHDSNU03" target="_blank" rel="noopener">#prod-breastfeeding-headstart</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CKHNSGN7M" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>CCT Course 2</strong><div class="sd-id">SMS-2026-052</div></td><td>Scripting</td><td>Shoot Jan/Feb; deliver Mar</td><td>Scripts with Adam and Peter</td><td>Bindu</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0BT5CL6E8M" target="_blank" rel="noopener">#prod-cct-course-2</a></td><td></td></tr><tr><td><strong>Communication Skills Roleplay Series (Julie Thai)</strong><div class="sd-id">SMS-2026-078</div></td><td>Pre-production</td><td></td><td>Revise quote: 6 videos, 1 day</td><td>Bindu</td><td class="num">3%</td><td></td><td></td><td></td><td></td></tr><tr><td><strong>EM Residency Promo Video</strong><div class="sd-id">SMS-2026-123</div></td><td>Pre-production</td><td></td><td>Location scout Dec 10; date TBD</td><td>Huy</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CP72EJ86T" target="_blank" rel="noopener">#prod-em-promo-video</a></td><td></td></tr><tr><td><strong>HAILS Online</strong><div class="sd-id">SMS-2026-039</div></td><td>Pre-production</td><td>Phase 1 shoot Jan 21-22 (holds)</td><td>Speaker availability from Julia, then quote</td><td>Grace</td><td class="num">0%</td><td>Jan 21, 2027</td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CQT6EGZS8" target="_blank" rel="noopener">#prod-hails-online</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CQPC85GGJ" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>Nourish Interviews</strong><div class="sd-id">SMS-2026-089</div></td><td>Pre-production</td><td></td><td>Confirm scope and schedule</td><td>Bindu</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CPJC7KQTD" target="_blank" rel="noopener">#prod-nourish-interviews</a></td><td></td></tr><tr><td><strong>Prenatal Preventative Nutrition</strong><div class="sd-id">SMS-2026-027</div></td><td>Pre-production</td><td></td><td>Client is scripting</td><td>Huy</td><td class="num"></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>Quick Start on Demand (Lane Library)</strong><div class="sd-id">SMS-2026-096</div></td><td>Pre-production</td><td></td><td>Confirm scope and schedule</td><td>Huy</td><td class="num"></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>SOM Music Video</strong><div class="sd-id">SMS-2026-097</div></td><td>Pre-production</td><td>Deliver Mar 15</td><td>Waiting on students&#x27; reply to our plan</td><td>Kat, Bindu</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CKWJ5AKGU" target="_blank" rel="noopener">#prod-som-music-video</a></td><td><a href="https://stanford.enterprise.slack.com/docs/T04F92C66/F0CKR0NN6TY" target="_blank" rel="noopener">Production Notes</a></td></tr><tr><td><strong>Transitions to Clerkships</strong><div class="sd-id">SMS-2026-005</div></td><td>Scheduled</td><td>Shoot Jan 7; course runs spring quarter</td><td>Shoot Jan 7</td><td>Kat</td><td class="num">0%</td><td>Jan 7, 2027</td><td>Oct 16, 2026</td><td><a href="https://stanford.enterprise.slack.com/archives/C0C9F1H199D" target="_blank" rel="noopener">#prod-transitions-to-clerkships</a></td><td></td></tr><tr><td><strong>Ultrasoundable Thyroid (CISL)</strong><div class="sd-id">SMS-2026-077</div></td><td>In post</td><td></td><td>Edit Wes&#x27;s footage</td><td>Huy</td><td class="num">34%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CQ68URGER" target="_blank" rel="noopener">#prod-cisl-thyroid</a></td><td></td></tr></tbody></table></div>
+<div class="sd-band"><span>EDTECH PROJECTS (5)</span><span class="sd-band-note">Managed by Mike McAuliffe</span></div><div class="sd-scroll"><table class="matrix-table sd-table sd-projects"><thead><tr><th>Project</th><th>Status</th><th>Timeline</th><th>What's next</th><th>Lead</th><th class="num">% Complete</th><th>Next Shoot</th><th>Last Activity</th><th>Slack</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Elevate</strong><div class="sd-id">SMS-2026-020</div></td><td>In post</td><td></td><td>Trailer; new edit round waits on slide approval</td><td>Bindu, Grace</td><td class="num">64%</td><td></td><td>Aug 21, 2026</td><td><a href="https://stanford.enterprise.slack.com/archives/C09A9NTGRK4" target="_blank" rel="noopener">#prod_elevate</a></td><td></td></tr><tr><td><strong>GME AI Training</strong><div class="sd-id">SMS-2026-100</div></td><td>Pre-production</td><td></td><td>Content outline with the GME SME team; video scope TBD</td><td>Huy</td><td class="num"></td><td>Jan 19, 2027</td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C08KS7C3N65" target="_blank" rel="noopener">Slack channel</a></td><td></td></tr><tr><td><strong>Hepatology Patient Education</strong><div class="sd-id">SMS-2026-083</div></td><td>Pre-production</td><td></td><td>Confirm scope and schedule</td><td>Kat</td><td class="num"></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>Neo-Narratives S2</strong><div class="sd-id">SMS-2026-047</div></td><td>In post</td><td></td><td>Episode edits</td><td>Grace</td><td class="num">3%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0BQQR72UTA" target="_blank" rel="noopener">Slack channel</a></td><td></td></tr><tr><td><strong>UDN Course</strong><div class="sd-id">SMS-2026-040</div></td><td>Scripting</td><td></td><td>Lock script; VO on hold</td><td>Kat</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0AVDQBKSSX" target="_blank" rel="noopener">Slack channel</a></td><td></td></tr></tbody></table></div>
+<div class="sd-band"><span>MINI-GRANTS (6)</span><span class="sd-band-note">EdTech Innovations mini-grants</span></div><div class="sd-scroll"><table class="matrix-table sd-table sd-projects"><thead><tr><th>Project</th><th>Status</th><th>Timeline</th><th>What's next</th><th>Lead</th><th class="num">% Complete</th><th>Next Shoot</th><th>Last Activity</th><th>Slack</th><th>Notes</th></tr></thead><tbody><tr><td><strong>ACES Inpatient Roleplay</strong><div class="sd-id">SMS-2026-071</div></td><td>Set up</td><td>Finish by Jul 31</td><td>Schedule</td><td>Bindu</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CPQE69VD0" target="_blank" rel="noopener">#prod-grant-aces-roleplay</a></td><td></td></tr><tr><td><strong>Learn AI</strong><div class="sd-id">SMS-2026-124</div></td><td>Set up</td><td>Shoot ~Jun; finish by Jul 31</td><td>Schedule; client to reach out in early spring</td><td>Huy</td><td class="num">0%</td><td></td><td></td><td></td><td></td></tr><tr><td><strong>Mysterioma Podcast</strong><div class="sd-id">SMS-2026-093</div></td><td>Set up</td><td>Finish by Jul 31</td><td>Schedule</td><td>Grace</td><td class="num">7%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CPKBNBD1B" target="_blank" rel="noopener">#prod-grant-mysterioma-podcast</a></td><td></td></tr><tr><td><strong>Nourish Cultural Foods</strong><div class="sd-id">SMS-2026-122</div></td><td>Set up</td><td>Finish by Jul 31</td><td>Schedule</td><td>Bindu</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CPQFE3658" target="_blank" rel="noopener">#prod-grant-nourish-cultural-foods</a></td><td></td></tr><tr><td><strong>OB/GYN AI Case Simulation Podcast</strong><div class="sd-id">SMS-2026-092</div></td><td>Set up</td><td>Finish by Jul 31</td><td>Schedule</td><td>Huy</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CP99A4H47" target="_blank" rel="noopener">#prod-grant-obgyn-ai-podcast</a></td><td></td></tr><tr><td><strong>That Hurts! Procedural Videos</strong><div class="sd-id">SMS-2026-091</div></td><td>Set up</td><td>Finish by Jul 31</td><td>Schedule</td><td>Grace</td><td class="num">0%</td><td></td><td></td><td><a href="https://stanford.enterprise.slack.com/archives/C0CPJE0HSBD" target="_blank" rel="noopener">#prod-grant-ouch-that-hurts</a></td><td></td></tr></tbody></table></div>
+<div class="sd-band"><span>INTERNAL STUDIO PROJECTS (2)</span><span class="sd-band-note">The studio's own work</span></div><div class="sd-scroll"><table class="matrix-table sd-table sd-projects"><thead><tr><th>Project</th><th>Status</th><th>Timeline</th><th>What's next</th><th>Lead</th><th class="num">% Complete</th><th>Next Shoot</th><th>Last Activity</th><th>Slack</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Studio Promotional Video</strong><div class="sd-id">SMS-2026-010</div></td><td>In post</td><td></td><td>Fine cut</td><td>Adam</td><td class="num">57%</td><td></td><td>Aug 21, 2026</td><td><a href="https://stanford.enterprise.slack.com/archives/C0AJFR4CXC3" target="_blank" rel="noopener">#prod-studio-promo-media</a></td><td></td></tr><tr><td><strong>Studio Website Refresh</strong><div class="sd-id">SMS-2026-101</div></td><td>In progress</td><td></td><td>Rate sheet and FAQ</td><td>Grace, Kat</td><td class="num"></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<!-- /BUILD:SD_CATEGORIES -->
+  </div>
+
+  <div class="dash-card" style="margin-bottom:0;">
+    <div class="dash-card-header"><div class="dash-card-title">About This Data</div></div>
+    <ul style="font-size:12px; color:var(--ink-mid); line-height:1.7; margin:0; padding-left:18px;">
+      <li><strong>Source:</strong> the Studio Master Production Tracker feed (projects, shoot trackers and the studio calendar). The tracker refreshes every weekday morning; this page shows the copy from its last build, and the "as of" time is at the top.</li>
+      <li><strong>Active, Pipeline, leads, status and what's next</strong> come from the team's Active Projects canvas in Slack, which syncs into the master tracker.</li>
+      <li><strong>Shoots</strong> are Confirmed and Please Hold days on the studio calendar. Call time, set up and strike events and Zoom-only sessions are left out, and one project counts once per day.</li>
+      <li><strong>% Complete</strong> comes from the project's shoot tracker, or the average of its sessions' trackers.</li>
+      <li><strong>Logged hours</strong> stay in the Sheet and are not shown here.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Stanford School of Medicine</strong> · Production Team Portal · Internal Use Only
+</footer>
+
+</body>
+</html>
