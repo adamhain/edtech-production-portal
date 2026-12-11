@@ -500,8 +500,11 @@ footer strong { color: var(--cardinal); }
 }
 
 /* Round 5 (2026-12-11): Slack-linked names + nested programs (Dashboard) */
-a.name-link { color: inherit; text-decoration: none; border-bottom: 1px dotted transparent; }
-a.name-link:hover, a.name-link:focus-visible { color: var(--cardinal); border-bottom-color: currentColor; }
+/* Round 6: name links look like links. #0B6FB8 = 5.3:1 on the white cards (WCAG AA).
+   The portal has no dark mode; add a lighter blue here if one is ever added. */
+:root { --link: #0B6FB8; }
+a.name-link { color: var(--link); text-decoration: none; }
+a.name-link:hover, a.name-link:focus-visible { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 details.proj-group > summary, details.reg-group > summary { list-style: none; cursor: pointer; }
 details.proj-group > summary::-webkit-details-marker, details.reg-group > summary::-webkit-details-marker { display: none; }
 .group-arrow { display: inline-block; width: 0; height: 0; margin-right: 7px; vertical-align: middle;
@@ -567,3 +570,25 @@ details[open] > summary .group-arrow { transform: rotate(90deg); }
 .tk-key b { color: var(--ink); }
 .tk-box { display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--ink-soft); border-radius: 3px; vertical-align: middle; }
 .tk-box-on { background: var(--green); border-color: var(--green); }
+
+/* Production Lead Roles: workflow tabs (2026-12-11) */
+.role-pill-adam { background: var(--cardinal-dim); color: var(--cardinal); }
+.wf-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.wf-tab { font: inherit; font-size: 13.5px; font-weight: 500; border: 0; background: transparent; color: var(--ink-mid);
+  padding: 8px 14px; border-radius: 7px; cursor: pointer; }
+.wf-tab[aria-selected="true"] { background: var(--white); color: var(--cardinal); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.wf-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wf-applies { font-size: 13px; color: var(--ink-mid); line-height: 1.6; margin: 0 0 16px; max-width: 860px; }
+.wf-panel[hidden] { display: none; }
+/* Phone: phase tables stack (role as a group label, then duty and details) instead of a 640px scroll. */
+@media (max-width: 700px) {
+  .duty-table { min-width: 0; }
+  .duty-table thead { display: none; }
+  .duty-table, .duty-table tbody, .duty-table tr, .duty-table td { display: block; width: auto; }
+  .duty-table tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .duty-table tr.group-start { border-top: 2px solid var(--surface-2); }
+  .duty-table td { padding: 2px 0; border: 0 !important; }
+  .duty-table td.role-cell { text-align: left; padding: 4px 0 8px; }
+  .duty-table td.role-cell .role-pill-group { justify-content: flex-start; }
+  .duty-table td.duty-name-cell { white-space: normal; }
+}
