@@ -53,7 +53,8 @@
       <a href="backups.html" class="nav-tab">Backups</a>
       <a href="orders.html" class="nav-tab active">Orders</a>
       <a href="production-roles.html" class="nav-tab">Production Lead Roles</a>
-      <a href="sidus-installation.html" class="nav-tab">Sidus Installation</a>
+      <a href="studio-projects.html" class="nav-tab">Studio Projects</a>
+      <a href="suggestions.html" class="nav-tab">Suggestions</a>
       <a href="resources.html" class="nav-tab">Resources</a>
       <!-- Forms tab hidden for now (2026-08-06) — forms.html still exists, just unlinked from nav -->
 
@@ -83,7 +84,7 @@ Dec 11, 2026
        built every run by equipment_orders.py from the newest 2-3 "Purchase N FY YYYY" tabs
        of the "Production Studio Budget" Google Sheet, read only. One card per tab. -->
   <p class="dash-card-meta" style="margin:0 0 16px;"><!-- BUILD:EQUIPMENT_META -->
-Latest 3 order tab(s), newest first · read Dec 11, 2026 9:12 AM
+Latest 3 order tab(s), newest first · read Dec 11, 2026 9:45 AM
 <!-- /BUILD:EQUIPMENT_META --></p>
 <!-- BUILD:ORDER_CARDS -->
   <div class="dash-card" style="margin-bottom:20px;" data-section="order-1" data-title="Purchase 5 FY 2027 - Clean">
@@ -238,6 +239,14 @@ Latest 3 order tab(s), newest first · read Dec 11, 2026 9:12 AM
     return true;
   }
 
+  // Nested groups: remember what the user opened, so clearing a filter restores it.
+  $$('details[data-row] > summary').forEach(function (sm) {
+    sm.addEventListener('click', function (ev) {
+      if (ev.target.closest('a')) return;
+      var d = sm.parentElement; d._userOpen = !d.open;
+    });
+  });
+
   // ---- caps ---------------------------------------------------------------------
   var caps = $$('[data-cap]').map(function (c) {
     var btn = document.createElement('button');
@@ -260,7 +269,21 @@ Latest 3 order tab(s), newest first · read Dec 11, 2026 9:12 AM
       });
       var shown = 0, total = 0;
       $$('[data-row]', b.scope).forEach(function (row) {
-        var ok = rowMatches(row, b); total++; if (ok) shown++;
+        // Nested groups (2026-12-11): a parent row shows when any of its children
+        // matches; non-matching children hide, and a filter opens the group.
+        var kids = $$('[data-child]', row), ok;
+        if (kids.length) {
+          var any = false;
+          kids.forEach(function (k) { var m = rowMatches(k, b); any = any || m; k.classList.toggle('is-filtered-out', active && !m); });
+          ok = any;
+          if (row.tagName === 'DETAILS') {
+            if (row._userOpen === undefined) row._userOpen = row.open;
+            row.open = active && ok ? true : row._userOpen;
+          }
+        } else {
+          ok = rowMatches(row, b);
+        }
+        total++; if (ok) shown++;
         row.classList.toggle('is-filtered-out', !ok);
       });
       if (b.clear) b.clear.hidden = !active;
@@ -306,6 +329,7 @@ Latest 3 order tab(s), newest first · read Dec 11, 2026 9:12 AM
       bars.forEach(function (b) { Object.keys(b.state).forEach(function (k) { b.state[k] = 'all'; }); b.q = ''; if (b.search) b.search.value = ''; });
     }
     sections.forEach(function (s) { if (s.el.contains(el)) s.userOpen = true; });
+    var grp = el.closest('details'); if (grp) { grp.open = true; grp._userOpen = true; }
     caps.forEach(function (c) { if (c.el.contains(el)) c.expanded = true; });
     render();
     setTimeout(function () { scrollToEl(el, true); }, 30);
