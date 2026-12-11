@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+// Lightweight draft-access gate — NOT real security (visible in page source
+// to anyone who looks), just a soft deterrent against casual link-sharing
+// while this is a public draft. Placed first in <head> so it blocks
+// rendering (via the synchronous prompt()) before any real content parses.
+(function () {
+  var PASSWORD = "EdtechPortal";
+  var KEY = "edtech-portal-auth";
+  if (sessionStorage.getItem(KEY) === "1") return;
+  var attempt = prompt("This is a private draft. Enter the password to continue:");
+  var tries = 0;
+  while (attempt !== PASSWORD && tries < 2) {
+    attempt = prompt("Incorrect — try again:");
+    tries++;
+  }
+  if (attempt === PASSWORD) {
+    sessionStorage.setItem(KEY, "1");
+  } else {
+    document.documentElement.innerHTML =
+      '<body style="font-family:sans-serif; padding:80px 20px; text-align:center; color:#8C1515;">' +
+      '<h1>Access Restricted</h1><p>This is a private draft site.</p></body>';
+    throw new Error("Access denied");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Production — Production Team Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-bar"></div>
+      <div class="logo-text">
+        <span class="institution">Stanford School of Medicine</span>
+        <span class="dept">Production Team Portal</span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-tab">Dashboard</a>
+      <a href="project-progress.html" class="nav-tab">Project Progress</a>
+      <a href="studio-dashboard.html" class="nav-tab">Studio Dashboard</a>
+      <a href="project-trackers.html" class="nav-tab">Project Trackers</a>
+      <a href="training.html" class="nav-tab">Training &amp; Roles</a>
+      <!-- Ingest tab hidden 2026-12-11 per Adam ("we are doing things different now"); ingest.html still exists -->
+      <a href="backups.html" class="nav-tab">Backups</a>
+      <a href="orders.html" class="nav-tab">Orders</a>
+      <a href="production-roles.html" class="nav-tab">Production Lead Roles</a>
+      <a href="studio-projects.html" class="nav-tab active">Studio Projects</a>
+      <a href="suggestions.html" class="nav-tab">Suggestions</a>
+      <a href="resources.html" class="nav-tab">Resources</a>
+      <!-- Forms tab hidden for now (2026-08-06) — forms.html still exists, just unlinked from nav -->
+    </nav>
+    <div class="header-right">
+      <span class="live-dot">Trackers + Podio + Outlook live</span>
+      <span class="badge">Dec 2026</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero-compact">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow"><a href="studio-projects.html" style="color:inherit; text-decoration:none;">Studio Projects</a> › Virtual Production</p>
+      <h1>Virtual <em>production</em></h1>
+      <p class="hero-desc">Shooting talent on a green screen and compositing them live into a virtual set, with camera tracking so the background moves with the camera.</p>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <div class="howto-grid" style="margin-bottom:20px;">
+    <div class="dash-card">
+      <div class="dash-card-header"><div class="dash-card-title">How it works</div></div>
+      <ol class="howto-steps">
+        <li><strong>Each camera feeds two places:</strong> the keyer and the camera tracking system.</li>
+        <li><strong>Tracking sends lens and position data</strong> to the Unreal Engine 5 workstation.</li>
+        <li><strong>Unreal renders the virtual set</strong> from that camera's point of view in real time.</li>
+        <li><strong>The keyer removes the green</strong> and puts the talent over the rendered set.</li>
+        <li><strong>The switcher sees a normal camera</strong> with the virtual background already in it, and the program is recorded as usual.</li>
+      </ol>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-header"><div class="dash-card-title">Where it stands</div></div>
+      <ul class="howto-list">
+        <li><strong>First run:</strong> OMDA, September 16, 2026 (notes under Documents).</li>
+        <li><strong>On the latest equipment order</strong> (Purchase 5, FY 2027): a power supply for the Vive Mars camera tracking system, a portable chroma key background kit with floor strip, and two more Blackmagic Micro Studio Camera 4K G2 bodies. See <a href="orders.html" style="color:var(--cardinal);">Orders</a> for status.</li>
+        <li><strong>Related upgrade:</strong> the <a href="https://docs.google.com/document/d/1OJKR6F4bLfpKzaH2M97Ziv8m44zoHMMC8fC9ipmgJ94/edit" target="_blank" rel="noopener" style="color:var(--cardinal);">4K switcher upgrade plan ↗</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dash-card" style="margin-bottom:20px;">
+    <div class="dash-card-header"><div class="dash-card-title">Getting a good key</div></div>
+    <ul class="howto-list">
+      <li><strong>Background:</strong> smooth and wrinkle-free, at least 12 ft wide by 8 ft tall for one person, 20 ft or more for groups or wide shots.</li>
+      <li><strong>Light the green separately</strong> from the talent, with two to four dedicated lights, and keep it even.</li>
+      <li><strong>Keep 6 to 8 ft</strong> between the talent and the background to cut green spill.</li>
+      <li><strong>Calibrate each lens</strong> in the tracking software before the shoot. Focal length, zoom and focus must be right or the set will slide.</li>
+    </ul>
+  </div>
+
+  <div class="dash-card" style="margin-bottom:0;">
+    <div class="dash-card-header"><div class="dash-card-title">Documents</div></div>
+    <div class="resource-links">
+      <a class="pp-link" href="https://drive.google.com/file/d/1yNuHZZVYLAfRnquGuhDJbNKhhhss8m1G/view" target="_blank" rel="noopener">Virtual Production Launch Plan ↗</a>
+      <a class="pp-link" href="https://docs.google.com/document/d/1DbHkaHErhHpk-_jVORjwBACNXcUbyv5JxuW1wB_aWw4/edit" target="_blank" rel="noopener">Virtual Production Proposal ↗</a>
+      <a class="pp-link" href="https://docs.google.com/document/d/1zFoy-x_X2-FcFlmQazm6mccnUzM_JgUIz6mKTpcXl1Y/edit" target="_blank" rel="noopener">OMDA first run notes, Sept 16 ↗</a>
+      <a class="pp-link" href="https://drive.google.com/drive/folders/1Q5aQ42AU1N8eyALHq7_DF7gLsPGei94f" target="_blank" rel="noopener">Virtual Production folder ↗</a>
+    </div>
+    <p style="font-size:12px; color:var(--ink-soft); margin:12px 0 0;">The launch plan's equipment list (Ultimatte 12 keyers, Studio Camera 4K Pro, Mo-Sys tracking) was the May 2026 starting plan; check the latest orders for what the studio actually bought.</p>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Stanford School of Medicine</strong> · Production Team Portal · Internal Use Only
+</footer>
+
+</body>
+</html>
