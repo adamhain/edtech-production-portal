@@ -54,7 +54,7 @@
       <a href="orders.html" class="nav-tab">Orders</a>
       <a href="production-roles.html" class="nav-tab active">Production Lead Roles</a>
       <a href="studio-projects.html" class="nav-tab">Studio Projects</a>
-      <a href="suggestions.html" class="nav-tab">Suggestions</a>
+      <a href="studio-log.html" class="nav-tab">Studio Log</a>
       <a href="resources.html" class="nav-tab">Resources</a>
       <!-- Forms tab hidden for now (2026-08-06) — forms.html still exists, just unlinked from nav -->
     </nav>
@@ -70,7 +70,7 @@
     <div>
       <p class="hero-eyebrow">Project Workflow</p>
       <h1>Production Lead <em>roles &amp; expectations</em></h1>
-      <p class="hero-desc">EdTech's standard project intake and lifecycle — what the Project Manager (PM), Instructional Design (ID) Lead, and Production Lead each own at every phase, from first consult request through retrospective. Source: "EdTech Standard Project Intake and Expectations" (Google Doc).</p>
+      <p class="hero-desc">Who owns what at every phase, for both kinds of project: the EdTech Standard Project (PM, ID Lead and Production Lead, from first consult request through retrospective) and the Studio Production (Production Lead, from intake through closeout).</p>
     </div>
   </div>
 </section>
@@ -79,8 +79,16 @@
 
   <div class="section-header">
     <h2>Project Phases</h2>
-    <span>Click any phase to expand</span>
+    <span>Pick the kind of project, then click any phase to expand</span>
   </div>
+
+  <div class="wf-tabs" role="tablist" aria-label="Which workflow">
+    <button type="button" class="wf-tab" role="tab" id="wf-tab-edtech" data-wf="edtech" aria-controls="wf-edtech">EdTech Standard Project</button>
+    <button type="button" class="wf-tab" role="tab" id="wf-tab-studio" data-wf="studio" aria-controls="wf-studio">Studio Production</button>
+  </div>
+
+  <div class="wf-panel" id="wf-edtech" data-wf="edtech" role="tabpanel" aria-labelledby="wf-tab-edtech">
+  <p class="wf-applies"><strong>Applies to EdTech Projects</strong>, managed by Mike McAuliffe: course and curriculum projects with a Project Manager (PM), Instructional Design (ID) Lead and Production Lead.</p>
 
   <div class="roles-grid">
 
@@ -314,6 +322,147 @@
   <div class="data-notice" style="margin-top:24px;">
     <div>Source document: <a href="https://docs.google.com/document/d/1AWZK0dN4lZv0Z7Rgtg-nT8ooSBow7-Z9xwTtNzZw6O8/edit" target="_blank" rel="noopener">EdTech Standard Project Intake and Expectations ↗</a> — this page mirrors that Google Doc's content as of Aug 2026. If the doc changes, update it here to match.</div>
   </div>
+  </div>
+
+  <div class="wf-panel" id="wf-studio" data-wf="studio" role="tabpanel" aria-labelledby="wf-tab-studio">
+  <p class="wf-applies"><strong>Applies to Studio Productions</strong>, Adam's track: client shoots, podcasts and videos the studio produces. Every studio production has a <strong>Production Lead</strong>. The lead owns the project from the pre-production meeting through archive: the client relationship, the schedule, the crew and the deliverables.</p>
+
+  <div class="roles-grid">
+
+    <div class="role-card" onclick="toggle(this)">
+      <div class="role-header">
+        <span class="role-num">01</span>
+        <div class="role-title-wrap"><div class="role-title">Intake and Quote</div><div class="role-subtitle">Adam and Grace</div></div>
+        <div class="role-tags"><span class="role-pill role-pill-sm role-pill-adam">Adam / Grace</span><span class="role-pill role-pill-sm role-pill-prod">Production Lead</span></div>
+        <span class="role-toggle">⌄</span>
+      </div>
+      <div class="role-body">
+        <div class="duty-table-wrap">
+        <table class="duty-table">
+          <thead><tr><th class="role-col">Role</th><th class="duty-col">Duty</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="role-cell" rowspan="1"><span class="role-pill role-pill-adam">Adam / Grace</span></td><td class="duty-name-cell">Quote and Funding</td><td class="duty-desc-cell">Adam sends the quote and confirms funding (PTA or wire). Once the client accepts, Adam creates the SMS project record and assigns the Production Lead.</td></tr>
+            <tr class="group-start"><td class="role-cell" rowspan="1"><span class="role-pill role-pill-prod">Production Lead</span></td><td class="duty-name-cell">Intake Meeting</td><td class="duty-desc-cell">Join the intake meeting when you can, and flag anything in the scope that looks bigger than the quote.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card" onclick="toggle(this)">
+      <div class="role-header">
+        <span class="role-num">02</span>
+        <div class="role-title-wrap"><div class="role-title">Setup</div><div class="role-subtitle">Production Lead</div></div>
+        <div class="role-tags"><span class="role-pill role-pill-sm role-pill-adam">Adam</span><span class="role-pill role-pill-sm role-pill-prod">Production Lead</span></div>
+        <span class="role-toggle">⌄</span>
+      </div>
+      <div class="role-body">
+        <div class="duty-table-wrap">
+        <table class="duty-table">
+          <thead><tr><th class="role-col">Role</th><th class="duty-col">Duty</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="role-cell" rowspan="1"><span class="role-pill role-pill-adam">Adam</span></td><td class="duty-name-cell">Project Workspace</td><td class="duty-desc-cell">Slack channel and Production Notes canvas, S- drive, Call Sheet and Production Plan doc, shoot tracker and ftrack folder are set up (shoot-setup does most of this). Adam sets this up for now. Check that the links work and that the client has access to only what they need.</td></tr>
+            <tr class="group-start"><td class="role-cell" rowspan="3"><span class="role-pill role-pill-prod">Production Lead</span></td><td class="duty-name-cell">Pre-production Meeting</td><td class="duty-desc-cell">Run it with the client. Agree on deliverables, runtimes, formats, script handoff dates, shoot dates, branding (bumper, logo) and who on their side approves. Define scheduling workflow with client.</td></tr>
+            <tr><td class="duty-name-cell">Scope Sign-off</td><td class="duty-desc-cell">Summarize the media scope (number of videos, runtimes, formats) and get the client&#x27;s OK. This triple checks they understand the scope of the quote. You can agree to small scope changes yourself (an extra revision round, a short pickup).</td></tr>
+            <tr><td class="duty-name-cell">Script Review</td><td class="duty-desc-cell">Do a technical read (pacing, runtime, teleprompter formatting), then send the script for Director Script Review. It doesn&#x27;t need to come to Adam, just someone in this workflow, like a Production Lead. Don&#x27;t confirm a shoot until the script is approved.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card" onclick="toggle(this)">
+      <div class="role-header">
+        <span class="role-num">03</span>
+        <div class="role-title-wrap"><div class="role-title">Scheduling and Crew</div><div class="role-subtitle">Production Lead</div></div>
+        <div class="role-tags"><span class="role-pill role-pill-sm role-pill-prod">Production Lead</span></div>
+        <span class="role-toggle">⌄</span>
+      </div>
+      <div class="role-body">
+        <div class="duty-table-wrap">
+        <table class="duty-table">
+          <thead><tr><th class="role-col">Role</th><th class="duty-col">Duty</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="role-cell" rowspan="5"><span class="role-pill role-pill-prod">Production Lead</span></td><td class="duty-name-cell">Book the Room</td><td class="duty-desc-cell">Put the shoot on the Stanford Medicine Studio calendar (Call Time / Confirmed / Strike), with 30 minutes clear before and after.</td></tr>
+            <tr><td class="duty-name-cell">Crew</td><td class="duty-desc-cell">Based on client availability, invite crew from the calendar. Studio A needs at least 3. Podcast should have 2. Invite production team plus William, Lauren, and Jessica. Use SMS number in calendar invites. Remember to add call time and strike time: one hour for call time, half hour for strike time. The Production Lead does not need to be at every shoot, but if they&#x27;re not gonna be there, they need to figure out a delegate who will run the shoot.</td></tr>
+            <tr><td class="duty-name-cell">Client Logistics</td><td class="duty-desc-cell">Send the client the confirmed time, location (Studio A or Podcast Studio, Alway M039), directions, parking and wardrobe notes. Confirm talent, guests and any remote links.</td></tr>
+            <tr><td class="duty-name-cell">Changes</td><td class="duty-desc-cell">If a session moves, cancel the old calendar record and create a new one for the new date; don&#x27;t re-date it. Update the calendar and tell the crew and client.</td></tr>
+            <tr><td class="duty-name-cell">Prep</td><td class="duty-desc-cell">Script in the Teleprompter doc, releases ready (one per person on camera), lunch plan posted for long days, room checklist assigned.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card" onclick="toggle(this)">
+      <div class="role-header">
+        <span class="role-num">04</span>
+        <div class="role-title-wrap"><div class="role-title">Shoot Day</div><div class="role-subtitle">Production Lead</div></div>
+        <div class="role-tags"><span class="role-pill role-pill-sm role-pill-prod">Production Lead</span></div>
+        <span class="role-toggle">⌄</span>
+      </div>
+      <div class="role-body">
+        <div class="duty-table-wrap">
+        <table class="duty-table">
+          <thead><tr><th class="role-col">Role</th><th class="duty-col">Duty</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="role-cell" rowspan="3"><span class="role-pill role-pill-prod">Production Lead</span></td><td class="duty-name-cell">Direct</td><td class="duty-desc-cell">You direct the shoot or delegate it to someone specific, and you (or the delegate) are the client&#x27;s single point of contact on set. The Production Lead is the director by default, but can have someone else do it.</td></tr>
+            <tr><td class="duty-name-cell">Run the Room</td><td class="duty-desc-cell">Follow the room checklists. Problems go over comms or Slack.</td></tr>
+            <tr><td class="duty-name-cell">Wrap</td><td class="duty-desc-cell">Before you (or delegate) leave, confirm that media is offloaded and that the room is reset.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card" onclick="toggle(this)">
+      <div class="role-header">
+        <span class="role-num">05</span>
+        <div class="role-title-wrap"><div class="role-title">Post and Review</div><div class="role-subtitle">Production Lead</div></div>
+        <div class="role-tags"><span class="role-pill role-pill-sm role-pill-prod">Production Lead</span></div>
+        <span class="role-toggle">⌄</span>
+      </div>
+      <div class="role-body">
+        <div class="duty-table-wrap">
+        <table class="duty-table">
+          <thead><tr><th class="role-col">Role</th><th class="duty-col">Duty</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="role-cell" rowspan="4"><span class="role-pill role-pill-prod">Production Lead</span></td><td class="duty-name-cell">Edit or Assign</td><td class="duty-desc-cell">Edit yourself or work with team to assign an editor, and set the internal due dates in the tracker.</td></tr>
+            <tr><td class="duty-name-cell">Client Review</td><td class="duty-desc-cell">Post cuts to ftrack and send review links. Clarify feedback directly with the client and keep track of the revision rounds.</td></tr>
+            <tr><td class="duty-name-cell">Quality</td><td class="duty-desc-cell">Naming conventions, version control, captions, correct frame rate and format for the series, Stanford branding.</td></tr>
+            <tr><td class="duty-name-cell">Keep It Current</td><td class="duty-desc-cell">Tick off tracker tasks as they&#x27;re done and log your hours in ftrack under the shoot folder. Post status in the Slack channel at least weekly while the project is active.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card" onclick="toggle(this)">
+      <div class="role-header">
+        <span class="role-num">06</span>
+        <div class="role-title-wrap"><div class="role-title">Delivery, Archive and Closeout</div><div class="role-subtitle">Production Lead, then Adam</div></div>
+        <div class="role-tags"><span class="role-pill role-pill-sm role-pill-prod">Production Lead</span><span class="role-pill role-pill-sm role-pill-adam">Adam</span></div>
+        <span class="role-toggle">⌄</span>
+      </div>
+      <div class="role-body">
+        <div class="duty-table-wrap">
+        <table class="duty-table">
+          <thead><tr><th class="role-col">Role</th><th class="duty-col">Duty</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="role-cell" rowspan="6"><span class="role-pill role-pill-prod">Production Lead</span></td><td class="duty-name-cell">Deliver</td><td class="duty-desc-cell">Final files go in the S- drive Deliverables folder. Send the closeout email to the client with the files.</td></tr>
+            <tr><td class="duty-name-cell">Client Access</td><td class="duty-desc-cell">The client keeps access to deliverables and signed releases only.</td></tr>
+            <tr><td class="duty-name-cell">Archive</td><td class="duty-desc-cell">Confirm that raw and final media are on the server, logged in the archive tracker, and that the G Drive is organized. Huy owns the server backup. Note any strong b-roll or graphics for reuse.</td></tr>
+            <tr><td class="duty-name-cell">Talent</td><td class="duty-desc-cell">Send final cuts to any on-screen talent who asked.</td></tr>
+            <tr><td class="duty-name-cell">Tell Adam</td><td class="duty-desc-cell">Once the client accepts the deliverables, tell Adam so he can close the project and invoice. Note anything that ran over scope.</td></tr>
+            <tr><td class="duty-name-cell">Retro</td><td class="duty-desc-cell">A quick Start / Stop / Continue in the channel: what to repeat, what to fix, and whether the estimate was right.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
 
 </div>
 
@@ -329,5 +478,28 @@
   }
 </script>
 
+<script>
+// Workflow tabs (2026-12-11): EdTech Standard Project vs Studio Production. Without
+// JavaScript both panels show. #studio / #edtech in the URL picks one; the last choice
+// is remembered when storage is available.
+(function () {
+  var tabs = document.querySelectorAll('.wf-tab'), panels = document.querySelectorAll('.wf-panel');
+  function show(which) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-wf') === which;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute('data-wf') !== which;
+    try { localStorage.setItem('portal:production-roles:wf', which); } catch (e) {}
+  }
+  var start = (location.hash || '').replace('#', '');
+  if (start !== 'studio' && start !== 'edtech') {
+    try { start = localStorage.getItem('portal:production-roles:wf') || 'edtech'; } catch (e) { start = 'edtech'; }
+  }
+  for (var k = 0; k < tabs.length; k++) tabs[k].addEventListener('click', function () { show(this.getAttribute('data-wf')); });
+  show(start === 'studio' ? 'studio' : 'edtech');
+})();
+</script>
 </body>
 </html>
