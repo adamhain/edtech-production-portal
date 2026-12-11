@@ -76,10 +76,14 @@
 
 <div class="main">
 
+<!-- BUILD:SECTION_INDEX -->
+<nav class="section-index" aria-label="On this page"></nav>
+<!-- /BUILD:SECTION_INDEX -->
+
   <!-- Team Members card — moved here from the Dashboard home page
        (2026-08-07) per Adam's request. Built from cross_training_matrix.xlsx,
        same as the Cross-Training Matrix table still on the Dashboard. -->
-  <div class="dash-card" style="margin-bottom:24px;">
+  <div class="dash-card" style="margin-bottom:24px;" data-section="team" data-title="Team members">
     <div class="dash-card-header">
       <div class="dash-card-title">Team Members</div>
       <span class="dash-card-meta"><!-- BUILD:TEAM_META -->
@@ -182,6 +186,50 @@
     </div>
   </div>
 
+  <!-- Cross-Training Matrix, moved here from the Dashboard 2026-12-11 per Adam.
+       Built from cross_training_matrix.xlsx (same source as Team Members). -->
+  <div class="dash-card" style="margin-bottom:24px;" data-section="matrix" data-title="Cross-training matrix">
+    <div class="dash-card-header">
+      <div class="dash-card-title">
+        Cross-Training Matrix
+      </div>
+      <span class="dash-card-meta">C = certified · P = in progress</span>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix-table">
+        <thead>
+          <tr><th>Role</th><!-- BUILD:MATRIX_HEADER -->
+<th title="Huy Tran">Huy</th><th title="Bindu Madhava">Bindu</th><th title="Lauren Watley">Lauren</th><th title="Kat Cao">Kat</th><th title="Grace Sextro">Grace</th><th title="Teggin Summers">Teggin</th><th title="Pauline Becker">Pauline</th><th title="Irina Russell">Irina</th><th title="William Bottini">William</th><th title="Adam Hain">Adam</th><th title="Claire Follis">Claire</th><th title="Jessica Whittemore">Jessica</th><th title="Semay Johnston">Semay</th><th title="Peter Nguyen">Peter</th><th title="Tela Vessa">Tela</th><th title="Britt Carr">Britt</th><th title="Michael McAuliffe">Michael</th><th title="Huong Pham">Huong</th>
+<!-- /BUILD:MATRIX_HEADER --></tr>
+        </thead>
+        <tbody>
+<!-- BUILD:MATRIX_ROWS -->
+            <tr data-row><td>Director</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>First Engineer</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Remote QC</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Floor Manager</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Script Supervisor</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Client Relations</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Audio Engineer</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Lighting</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Ingest/Wrangler</td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Production PA</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>First Camera</td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-progress">P</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Second Camera</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+            <tr data-row><td>Asst. Director</td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-done">C</span></td><td><span class="cell-done">C</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td><td><span class="cell-none">—</span></td></tr>
+<!-- /BUILD:MATRIX_ROWS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ROW 4: Project Status. 2026-11-03: built from the Studio Master
+       Production Tracker feed (projects.csv) + the Google Sheet shoot
+       trackers (shoot_progress.csv); see studio_project_status.py. Slack
+       Lists retired 2026-11-03. Before that: project_progress_master.csv. Full-width single card as of
+       2026-08-14 — the "Recently Completed" card that used to sit beside it
+       in a 2-up dashboard-grid was removed per Adam, so the grid wrapper
+       went with it rather than leaving a half-width orphan. -->
   <!-- Training Attestation (2026-08-08) — self-attestation workflow: 1
        observation/shadowing + 2 supervised sessions per role, logged via
        an embedded Google Form. Progress here is informational — it flags
@@ -189,11 +237,11 @@
        updates the official Cross-Training Matrix; a self-attestation
        alone doesn't grant certification. See CLAUDE.md "Training
        Attestation" for the form field spec and setup status. -->
-  <div class="dash-card" style="margin-bottom:24px;">
+  <div class="dash-card" style="margin-bottom:24px;" data-section="progress" data-title="Training progress">
     <div class="dash-card-header">
       <div class="dash-card-title">Training Progress <span class="source-pill source-local">Self-Attested</span></div>
       <span class="dash-card-meta"><!-- BUILD:ATTESTATION_META -->
-1 submission(s) · synced Dec 11, 2026 7:39 AM
+1 submission(s) · synced Dec 11, 2026 9:05 AM
 <!-- /BUILD:ATTESTATION_META --></span>
     </div>
     <p style="font-size:12px; color:var(--ink-soft); line-height:1.6; margin:0 0 16px;">To certify in a role: 1 observation (shadowing) + 2 supervised sessions. Log each one below — progress updates here. Reaching 3/3 flags it as ready; Adam still confirms and updates the official Cross-Training Matrix from there.</p>
@@ -211,7 +259,7 @@
     </div>
   </div>
 
-  <div class="dash-card" style="margin-bottom:24px;">
+  <div class="dash-card" style="margin-bottom:24px;" data-section="log" data-title="Log a session">
     <div class="dash-card-header">
       <div class="dash-card-title">Log a Training Session</div>
     </div>
@@ -680,6 +728,193 @@
 <footer>
   <strong>Stanford School of Medicine</strong> · Production Team Portal · May 2026 · Internal Use Only
 </footer>
+
+<!-- BUILD:PAGE_UI_SCRIPT -->
+<script>
+// Portal in-page navigation (portal_ui.py, 2026-12-11): section index, collapsible
+// sections, filter chips + search, capped lists. Works without localStorage.
+(function () {
+  var PAGE = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+  function load(k) { try { return window.localStorage.getItem('portal:' + PAGE + ':' + k); } catch (e) { return null; } }
+  function save(k, v) { try { window.localStorage.setItem('portal:' + PAGE + ':' + k, v); } catch (e) {} }
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  // Header height feeds the sticky section index offset.
+  var header = document.querySelector('header');
+  function setHeaderH() { document.documentElement.style.setProperty('--header-h', (header ? header.offsetHeight : 0) + 'px'); }
+  setHeaderH(); window.addEventListener('resize', setHeaderH);
+
+  // ---- sections -------------------------------------------------------------
+  var sections = $$('[data-section]').map(function (el) {
+    var head = el.firstElementChild;
+    var body = document.createElement('div');
+    body.className = 'section-body';
+    while (head.nextSibling) body.appendChild(head.nextSibling);
+    el.appendChild(body);
+    el.classList.add('is-collapsible');
+    head.classList.add('section-head');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    var titleEl = head.querySelector('.dash-card-title') || head.firstElementChild || head;
+    var count = document.createElement('span');
+    count.className = 'section-count';
+    titleEl.appendChild(count);
+    var chev = document.createElement('span');
+    chev.className = 'section-chevron'; chev.setAttribute('aria-hidden', 'true');
+    head.appendChild(chev);
+    var stored = load('open:' + el.dataset.section);
+    var s = { el: el, head: head, body: body, count: count, id: el.dataset.section,
+              userOpen: stored === null ? el.dataset.collapsed !== '1' : stored === '1', forced: false };
+    function toggle(ev) {
+      if (ev.target.closest('a, button, input, summary')) return;
+      if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
+      if (ev.type === 'keydown') ev.preventDefault();
+      s.userOpen = !isOpen(s); s.forced = false; save('open:' + s.id, s.userOpen ? '1' : '0'); render();
+    }
+    head.addEventListener('click', toggle); head.addEventListener('keydown', toggle);
+    return s;
+  });
+  function isOpen(s) { return s.userOpen || s.forced; }
+
+  // ---- section index ----------------------------------------------------------
+  var index = document.querySelector('.section-index');
+  var indexLinks = {};
+  if (index) {
+    sections.forEach(function (s) {
+      if (!s.el.dataset.title) return;
+      if (!s.el.id) s.el.id = 'sec-' + s.id;
+      var a = document.createElement('a');
+      a.href = '#' + s.el.id; a.className = 'section-index-link';
+      a.innerHTML = '<span></span><span class="section-index-count"></span>';
+      a.firstChild.textContent = s.el.dataset.title;
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        s.userOpen = true; save('open:' + s.id, '1'); render();
+        scrollToEl(s.el);
+      });
+      index.appendChild(a); indexLinks[s.id] = a;
+    });
+    if (!index.children.length) index.remove();
+  }
+  function scrollToEl(el, instant) {
+    var off = (header ? header.offsetHeight : 0) + (index && index.isConnected ? index.offsetHeight : 0) + 12;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+    if (instant) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, top); document.documentElement.style.scrollBehavior = ''; }
+    else window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  // ---- filters ----------------------------------------------------------------
+  var bars = $$('.filter-bar').map(function (bar) {
+    var b = { el: bar, id: bar.dataset.bar || 'main', state: {}, q: '',
+              scope: bar.dataset.scope ? document.querySelector(bar.dataset.scope) : document,
+              search: bar.querySelector('.filter-search'), clear: bar.querySelector('.filter-clear'),
+              summary: bar.querySelector('.filter-summary') };
+    $$('.chip-group', bar).forEach(function (g) {
+      var key = g.dataset.key, saved = load('chip:' + b.id + ':' + key);
+      if (saved && !g.querySelector('[data-value="' + saved + '"]')) saved = null;
+      b.state[key] = saved || 'all';
+      g.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-value]'); if (!btn) return;
+        b.state[key] = btn.dataset.value; save('chip:' + b.id + ':' + key, b.state[key]); render();
+      });
+    });
+    if (b.search) b.search.addEventListener('input', function () { b.q = b.search.value.trim().toLowerCase(); render(); });
+    if (b.clear) b.clear.addEventListener('click', function () {
+      Object.keys(b.state).forEach(function (k) { b.state[k] = 'all'; save('chip:' + b.id + ':' + k, 'all'); });
+      b.q = ''; if (b.search) b.search.value = ''; render();
+    });
+    return b;
+  });
+  function barActive(b) { return b.q !== '' || Object.keys(b.state).some(function (k) { return b.state[k] !== 'all'; }); }
+  function rowMatches(row, b) {
+    for (var k in b.state) {
+      if (b.state[k] === 'all') continue;
+      var v = row.getAttribute('data-' + k);
+      if (v === null) continue;
+      if ((' ' + v + ' ').indexOf(' ' + b.state[k] + ' ') < 0) return false;
+    }
+    if (b.q && (row.getAttribute('data-search') || row.textContent).toLowerCase().indexOf(b.q) < 0) return false;
+    return true;
+  }
+
+  // ---- caps ---------------------------------------------------------------------
+  var caps = $$('[data-cap]').map(function (c) {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'cap-more';
+    c.appendChild(btn);
+    var cap = { el: c, n: parseInt(c.dataset.cap, 10) || 10, expanded: false, btn: btn };
+    btn.addEventListener('click', function () { cap.expanded = !cap.expanded; render(); });
+    return cap;
+  });
+
+  // ---- render -------------------------------------------------------------------
+  function render() {
+    var anyActive = false;
+    bars.forEach(function (b) {
+      var active = barActive(b); anyActive = anyActive || active;
+      $$('.chip-group', b.el).forEach(function (g) {
+        $$('[data-value]', g).forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.value === b.state[g.dataset.key] ? 'true' : 'false');
+        });
+      });
+      var shown = 0, total = 0;
+      $$('[data-row]', b.scope).forEach(function (row) {
+        var ok = rowMatches(row, b); total++; if (ok) shown++;
+        row.classList.toggle('is-filtered-out', !ok);
+      });
+      if (b.clear) b.clear.hidden = !active;
+      if (b.summary) b.summary.textContent = active ? (shown + ' of ' + total + ' shown') : '';
+      $$('[data-filter-group]', b.scope).forEach(function (g) {
+        g.classList.toggle('is-empty-group', active && !g.querySelector('[data-row]:not(.is-filtered-out)'));
+      });
+    });
+    caps.forEach(function (c) {
+      var rows = $$('[data-row]', c.el).filter(function (r) { return !r.classList.contains('is-filtered-out'); });
+      rows.forEach(function (r, i) { r.classList.toggle('is-capped', !c.expanded && i >= c.n); });
+      $$('[data-row].is-filtered-out', c.el).forEach(function (r) { r.classList.remove('is-capped'); });
+      var extra = rows.length - c.n;
+      c.btn.hidden = extra <= 0;
+      c.btn.textContent = c.expanded ? 'Show fewer' : 'Show ' + extra + ' more';
+    });
+    sections.forEach(function (s) {
+      var rows = $$('[data-row]', s.body);
+      var vis = rows.filter(function (r) { return !r.classList.contains('is-filtered-out'); }).length;
+      s.forced = anyActive && s.el.dataset.autoOpen === '1' && vis > 0;
+      var open = isOpen(s);
+      s.el.classList.toggle('is-collapsed', !open);
+      s.head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var txt = rows.length ? (anyActive && vis !== rows.length ? vis + ' of ' + rows.length : String(rows.length))
+                            : (s.el.dataset.count || '');
+      s.count.textContent = txt;
+      s.count.hidden = !txt;
+      var link = indexLinks[s.id];
+      if (link) {
+        link.lastChild.textContent = txt;
+        link.classList.toggle('is-empty', rows.length > 0 && vis === 0);
+      }
+    });
+  }
+
+  // ---- deep links (#SMS-YYYY-NNN from the Slack Active Projects canvas) ---------
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var row = el.closest('[data-row]') || el;
+    if (row.classList.contains('is-filtered-out')) {
+      bars.forEach(function (b) { Object.keys(b.state).forEach(function (k) { b.state[k] = 'all'; }); b.q = ''; if (b.search) b.search.value = ''; });
+    }
+    sections.forEach(function (s) { if (s.el.contains(el)) s.userOpen = true; });
+    caps.forEach(function (c) { if (c.el.contains(el)) c.expanded = true; });
+    render();
+    setTimeout(function () { scrollToEl(el, true); }, 30);
+  }
+  render();
+  reveal();
+  window.addEventListener('hashchange', reveal);
+})();
+</script>
+<!-- /BUILD:PAGE_UI_SCRIPT -->
 
 <script>
   function toggle(card) {
