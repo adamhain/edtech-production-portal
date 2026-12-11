@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+// Lightweight draft-access gate — NOT real security (visible in page source
+// to anyone who looks), just a soft deterrent against casual link-sharing
+// while this is a public draft. Placed first in <head> so it blocks
+// rendering (via the synchronous prompt()) before any real content parses.
+(function () {
+  var PASSWORD = "EdtechPortal";
+  var KEY = "edtech-portal-auth";
+  if (sessionStorage.getItem(KEY) === "1") return;
+  var attempt = prompt("This is a private draft. Enter the password to continue:");
+  var tries = 0;
+  while (attempt !== PASSWORD && tries < 2) {
+    attempt = prompt("Incorrect — try again:");
+    tries++;
+  }
+  if (attempt === PASSWORD) {
+    sessionStorage.setItem(KEY, "1");
+  } else {
+    document.documentElement.innerHTML =
+      '<body style="font-family:sans-serif; padding:80px 20px; text-align:center; color:#8C1515;">' +
+      '<h1>Access Restricted</h1><p>This is a private draft site.</p></body>';
+    throw new Error("Access denied");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Projects — Production Team Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-bar"></div>
+      <div class="logo-text">
+        <span class="institution">Stanford School of Medicine</span>
+        <span class="dept">Production Team Portal</span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-tab">Dashboard</a>
+      <a href="project-progress.html" class="nav-tab">Project Progress</a>
+      <a href="studio-dashboard.html" class="nav-tab">Studio Dashboard</a>
+      <a href="project-trackers.html" class="nav-tab">Project Trackers</a>
+      <a href="training.html" class="nav-tab">Training &amp; Roles</a>
+      <!-- Ingest tab hidden 2026-12-11 per Adam ("we are doing things different now"); ingest.html still exists -->
+      <a href="backups.html" class="nav-tab">Backups</a>
+      <a href="orders.html" class="nav-tab">Orders</a>
+      <a href="production-roles.html" class="nav-tab">Production Lead Roles</a>
+      <a href="studio-projects.html" class="nav-tab active">Studio Projects</a>
+      <a href="suggestions.html" class="nav-tab">Suggestions</a>
+      <a href="resources.html" class="nav-tab">Resources</a>
+      <!-- Forms tab hidden for now (2026-08-06) — forms.html still exists, just unlinked from nav -->
+    </nav>
+    <div class="header-right">
+      <span class="live-dot">Trackers + Podio + Outlook live</span>
+      <span class="badge"><!-- BUILD:LAST_UPDATED -->
+Dec 11, 2026
+<!-- /BUILD:LAST_UPDATED --></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero-compact">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Studio Projects</p>
+      <h1>Studio <em>projects</em></h1>
+      <p class="hero-desc">The studio's own internal initiatives: new capabilities, installations and upgrades. Client work lives on the Dashboard and Project Progress pages.</p>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <div class="sp-grid">
+    <a class="sp-card" href="virtual-production.html">
+      <span class="sp-kicker">Capability</span>
+      <span class="sp-title">Virtual Production</span>
+      <span class="sp-desc">Live green-screen keying with camera tracking, so we can shoot on virtual sets without building them. First run with OMDA in September 2026.</span>
+      <span class="sp-go">Open page →</span>
+    </a>
+    <a class="sp-card" href="sidus-installation.html">
+      <span class="sp-kicker">Installation</span>
+      <span class="sp-title">Sidus lighting control</span>
+      <span class="sp-desc">Sidus One wireless DMX and Sidus Link Pro for controlling the studio lights from one app. Setup notes and the full training video series.</span>
+      <span class="sp-go">Open page →</span>
+    </a>
+    <a class="sp-card" href="https://docs.google.com/document/d/1OJKR6F4bLfpKzaH2M97Ziv8m44zoHMMC8fC9ipmgJ94/edit" target="_blank" rel="noopener">
+      <span class="sp-kicker">Upgrade</span>
+      <span class="sp-title">4K switcher upgrade</span>
+      <span class="sp-desc">The plan and recording workflow for moving the studio switcher to 4K (v3, Pro 4K swap). Lives in the Virtual Production folder on the team drive.</span>
+      <span class="sp-go">Open the plan ↗</span>
+    </a>
+    <a class="sp-card" href="https://docs.google.com/document/d/1Tdd8gtlaPnRvkNYHzuedE9fcFKWvTm7CK67cgGjxzKo/edit" target="_blank" rel="noopener">
+      <span class="sp-kicker">Outreach</span>
+      <span class="sp-title">Studio website refresh</span>
+      <span class="sp-desc">New rate sheet, setup photos, sample footage and an FAQ for the public studio pages. Grace and Kat are leading it.</span>
+      <span class="sp-go">Open the plan ↗</span>
+    </a>
+  </div>
+
+  <div class="dash-card" style="margin-top:24px; margin-bottom:0;">
+    <div class="dash-card-header">
+      <div class="dash-card-title">Studio sub-projects</div>
+      <span class="dash-card-meta"><!-- BUILD:SUBPROJECTS_META -->
+95 tasks across 11 sub-projects · from the SMS-2026-102 Sheet tracker
+<!-- /BUILD:SUBPROJECTS_META --></span>
+    </div>
+    <p style="font-size:13px; color:var(--ink-mid); margin:0 0 14px;">Installation, networking and setup work tracked in the studio sub-projects tracker. Updated on every portal build.</p>
+    <div class="proj-summary">
+<!-- BUILD:SUBPROJECTS_SUMMARY -->
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">General/PM</span>
+            <span class="proj-frac">3 / 5 done · 60%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:60%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">2 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Main Studio Installation</span>
+            <span class="proj-frac">36 / 41 done · 88%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:88%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">5 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Podcast Studio Installation</span>
+            <span class="proj-frac">6 / 8 done · 75%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:75%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">2 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">MISC Studio Installation</span>
+            <span class="proj-frac">1 / 4 done · 25%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:25%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">2 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Sidus Installation</span>
+            <span class="proj-frac">1 / 5 done · 20%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:20%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">4 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Networking</span>
+            <span class="proj-frac">2 / 6 done · 33%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:33%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">4 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Workflow Design</span>
+            <span class="proj-frac">1 / 4 done · 25%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:25%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">3 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Client Experience</span>
+            <span class="proj-frac">4 / 9 done · 44%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:44%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">5 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Studio Cross Training</span>
+            <span class="proj-frac">2 / 5 done · 40%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:40%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">3 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Inventory</span>
+            <span class="proj-frac">2 / 3 done · 67%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:67%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">1 overdue</span></div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-head">
+            <span class="proj-name">Data Integration &amp; Evaluation</span>
+            <span class="proj-frac">2 / 5 done · 40%</span>
+          </div>
+          <div class="proj-bar-track"><div class="proj-bar-fill partial" style="width:40%"></div></div>
+          <div class="proj-phase-row"><span class="proj-phase-pill">3 overdue</span></div>
+        </div>
+<!-- /BUILD:SUBPROJECTS_SUMMARY -->
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Stanford School of Medicine</strong> · Production Team Portal · Internal Use Only
+</footer>
+
+</body>
+</html>
