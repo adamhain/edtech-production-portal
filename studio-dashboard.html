@@ -34,14 +34,17 @@
 <style>
 /* Studio Dashboard page only (mirrors the Dashboard tab of the Studio Production Dashboard Sheet) */
 .sd-root {
-  /* Category palette: dataviz reference categorical slots 1-5, fixed order. */
-  --cat-pod: #257de0; --cat-studio: #f47230; --cat-edtech: #00b894; --cat-mini: #f2a600; --cat-internal: #ee7fac;
-  --cat-pod-t: #e5effb; --cat-studio-t: #fdeee5; --cat-edtech-t: #e0f6f1; --cat-mini-t: #fdf3dc; --cat-internal-t: #fcedf3;
+  /* Category palette: Stanford brand colors (Lagunita, Cardinal, Bay, Poppy, Plum).
+     Checked 2026-12-10 with the dataviz validator, all pairs on white: color-blind dE >= 11.2,
+     normal-vision dE >= 15.1. Bay and Poppy are under 3:1 on white, so every mark keeps a label. */
+  --cat-pod: #007C92; --cat-studio: #8C1515; --cat-edtech: #6FA287; --cat-mini: #E98300; --cat-internal: #620059;
+  --cat-pod-t: #e0eff2; --cat-studio-t: #f4e3e3; --cat-edtech-t: #edf4ee; --cat-mini-t: #fcf0e0; --cat-internal-t: #ede0ec;
+  --sandstone: #D2C295; --sandstone-t: #f6f2e8;
   --seg-ink: #111111;
 }
 .sd-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:12px; }
-.sd-tile { background:var(--white); border:1px solid var(--border); border-top:4px solid var(--cardinal); border-radius:var(--radius); padding:12px 16px 14px; }
-.sd-tiles:first-child .sd-tile { background:linear-gradient(180deg, var(--cardinal-dim), var(--white) 70%); }
+.sd-tile { background:var(--white); border:1px solid var(--border); border-top:4px solid var(--sandstone); border-radius:var(--radius); padding:12px 16px 14px; }
+.sd-tiles:first-child .sd-tile { background:linear-gradient(180deg, var(--sandstone-t), var(--white) 75%); }
 .sd-tile-label { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mid); }
 .sd-tile-num { font-size:32px; font-weight:700; line-height:1.2; color:var(--cardinal); }
 .sd-tile-sub { font-size:12px; color:var(--ink-mid); }
@@ -64,6 +67,8 @@
 .sd-bar-track { display:flex; align-items:center; gap:8px; min-width:0; }
 .sd-bar { display:flex; gap:2px; height:24px; min-width:24px; }
 .sd-seg { display:flex; align-items:center; justify-content:center; min-width:18px; font-size:12px; font-weight:700; color:var(--seg-ink); cursor:default; }
+/* white labels on the three dark colors, dark ink on Bay and Poppy (all >= 4.5:1) */
+.sd-seg.sd-bg-pod, .sd-seg.sd-bg-studio, .sd-seg.sd-bg-internal { color:#ffffff; }
 .sd-seg:first-child { border-radius:4px 0 0 4px; } .sd-seg:last-child { border-radius:0 4px 4px 0; } .sd-seg:only-child { border-radius:4px; }
 .sd-seg:hover { outline:2px solid var(--ink); outline-offset:-2px; }
 .sd-bar-total { font-size:13px; font-weight:700; color:var(--ink); min-width:20px; }
@@ -144,7 +149,7 @@
     <div class="dash-card-header">
       <div class="dash-card-title">At a Glance <span class="source-pill source-sheets">Master tracker</span></div>
       <span class="dash-card-meta"><!-- BUILD:SD_META -->
-Master tracker data as of December 10, 2026 4:11 PM Pacific · page built Dec 10, 2026 5:55 PM · counts use Dec 10, 2026 as today
+Master tracker data as of December 10, 2026 4:11 PM Pacific · page built Dec 10, 2026 5:59 PM · counts use Dec 10, 2026 as today
 <!-- /BUILD:SD_META --></span>
     </div>
 <!-- BUILD:SD_TILES -->
